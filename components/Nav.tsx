@@ -6,6 +6,7 @@ const links = [
   { id: "voicereason", label: "VoiceReason.AI" },
   { id: "namecalled360", label: "NameCalled360" },
   { id: "soulanthem", label: "SoulAnthem" },
+  { id: "loudporch", label: "LoudPorch" },
   { id: "coming-soon", label: "Coming soon" },
   { id: "contact", label: "Contact" },
 ];
