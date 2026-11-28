@@ -258,31 +258,44 @@ export default function Home() {
             </div>
           </Reveal>
           <Reveal>
-            <h3 className="mt-16 text-2xl font-semibold tracking-tight">Care plans, after launch</h3>
+            <h3 className="mt-16 text-2xl font-semibold tracking-tight">Care plans for your finished app</h3>
+            <div className="mx-auto mt-6 max-w-2xl text-left">
+              <p className="leading-relaxed text-black/55">After we launch your app, a care plan keeps it healthy every month.</p>
+              <p className="mt-2 leading-relaxed text-black/55">Your app runs in your own Base44, Render or Supabase account. Those companies bill you directly for hosting and backups; that is not part of the plan price, and their prices can change. Some plans cost extra to add us (for example, Render needs a Pro workspace to invite us).</p>
+              <p className="mt-6 font-medium text-black/80">Every plan includes:</p>
+              <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-black/55">
+                <li>We check that your platform&apos;s backups run. If your platform plan has no backups, we tell you before launch.</li>
+                <li>A weekly check for updates to your platform and connected services, applied and tested by us.</li>
+                <li>A monthly care report: what we checked, updated and fixed, and the hours you used.</li>
+                <li>Support hours for fixes and small changes, asked for through our request form or support email.</li>
+              </ul>
+            </div>
           </Reveal>
           <div className="mt-8 grid gap-8 md:grid-cols-3">
-            <Reveal>
-              <div className="h-full rounded-2xl bg-white p-8 text-left shadow-[0_8px_40px_rgba(0,0,0,0.05)]">
-                <h4 className="text-xl font-semibold">Basic</h4>
-                <p className="mt-3 leading-relaxed text-black/55"><span className="text-2xl font-semibold tracking-tight text-black">$300 a month</span>, including hosting up to $50 a month and 1 support hour.</p>
-              </div>
-            </Reveal>
-            <Reveal>
-              <div className="h-full rounded-2xl bg-white p-8 text-left shadow-[0_8px_40px_rgba(0,0,0,0.05)]">
-                <h4 className="text-xl font-semibold">Plus</h4>
-                <p className="mt-3 leading-relaxed text-black/55"><span className="text-2xl font-semibold tracking-tight text-black">$500 a month</span>, including hosting up to $100 a month and 3 support hours.</p>
-              </div>
-            </Reveal>
-            <Reveal>
-              <div className="h-full rounded-2xl bg-white p-8 text-left shadow-[0_8px_40px_rgba(0,0,0,0.05)]">
-                <h4 className="text-xl font-semibold">Pro</h4>
-                <p className="mt-3 leading-relaxed text-black/55"><span className="text-2xl font-semibold tracking-tight text-black">$950 a month</span>, including hosting up to $150 a month and 6 support hours.</p>
-              </div>
-            </Reveal>
+            {[
+              { plan: "Basic", price: "$249", hours: "2", reply: "Next business day", also: "Everything above" },
+              { plan: "Plus", price: "$399", hours: "3", reply: "Same business day", also: "A check every 3 months of your connected services, logins and speed" },
+              { plan: "Pro", price: "$799", hours: "6", reply: "4 business hours", also: "Every change tried on a test copy first, and a review call every 3 months" },
+            ].map((p) => (
+              <Reveal key={p.plan}>
+                <div className="h-full rounded-2xl bg-white p-8 text-left shadow-[0_8px_40px_rgba(0,0,0,0.05)]">
+                  <h4 className="text-xl font-semibold">{p.plan}</h4>
+                  <p className="mt-3 leading-relaxed text-black/55"><span className="text-2xl font-semibold tracking-tight text-black">{p.price} a month</span>, plus sales tax where it applies</p>
+                  <dl className="mt-4 space-y-2 text-sm leading-relaxed text-black/55">
+                    <div><dt className="inline font-medium text-black/70">Support hours a month: </dt><dd className="inline">{p.hours}</dd></div>
+                    <div><dt className="inline font-medium text-black/70">First reply within: </dt><dd className="inline">{p.reply}</dd></div>
+                    <div><dt className="inline font-medium text-black/70">Also included: </dt><dd className="inline">{p.also}</dd></div>
+                  </dl>
+                </div>
+              </Reveal>
+            ))}
           </div>
           <Reveal>
             <div className="mx-auto mt-8 max-w-2xl text-left">
-              <p className="leading-relaxed text-black/55">Hosting and usage above what your plan includes are billed at our cost.</p>
+              <p className="leading-relaxed text-black/55">Business hours are 9 a.m. to 5 p.m. Central, Monday to Friday, except US federal holidays. A reply is our first answer, not always the fix.</p>
+              <p className="mt-2 leading-relaxed text-black/55">If your site goes down, it moves to the front of the line on every plan.</p>
+              <p className="mt-2 leading-relaxed text-black/55">Support hours reset each month and do not roll over. Extra work is $150 an hour, plus sales tax where it applies.</p>
+              <p className="mt-2 leading-relaxed text-black/55">You invite us to your app. We do not ask for your password. You can remove us at any time, and the plan stops when you do.</p>
               <h3 className="mt-12 text-2xl font-semibold tracking-tight">Not included</h3>
               <p className="mt-4 leading-relaxed text-black/55">Third-party fees, such as app store fees, domain names and paid data, are billed at our cost.</p>
             </div>
