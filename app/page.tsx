@@ -216,6 +216,88 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="pricing" className="scroll-mt-24 border-t border-black/5 px-6 py-40 text-center">
+        <div className="mx-auto max-w-5xl">
+          <Reveal>
+            <h2 className="text-[clamp(1.75rem,4vw,3rem)] font-semibold leading-tight tracking-tight">
+              Custom AI tools and apps
+            </h2>
+            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-black/55">
+              We design and build AI tools and apps for your business.
+            </p>
+          </Reveal>
+          <Reveal>
+            <h3 className="mt-16 text-2xl font-semibold tracking-tight">Builds</h3>
+          </Reveal>
+          <div className="mt-8 grid gap-8 md:grid-cols-3">
+            <Reveal>
+              <div className="h-full rounded-2xl bg-white p-8 text-left shadow-[0_8px_40px_rgba(0,0,0,0.05)]">
+                <h4 className="text-xl font-semibold">Starter build</h4>
+                <p className="mt-3 text-2xl font-semibold tracking-tight">$7,500</p>
+              </div>
+            </Reveal>
+            <Reveal>
+              <div className="h-full rounded-2xl bg-white p-8 text-left shadow-[0_8px_40px_rgba(0,0,0,0.05)]">
+                <h4 className="text-xl font-semibold">Standard build</h4>
+                <p className="mt-3 text-2xl font-semibold tracking-tight">$15,000</p>
+              </div>
+            </Reveal>
+            <Reveal>
+              <div className="h-full rounded-2xl bg-white p-8 text-left shadow-[0_8px_40px_rgba(0,0,0,0.05)]">
+                <h4 className="text-xl font-semibold">Custom build</h4>
+                <p className="mt-3 text-2xl font-semibold tracking-tight">from $30,000</p>
+              </div>
+            </Reveal>
+          </div>
+          <Reveal>
+            <div className="mx-auto mt-16 max-w-2xl text-left">
+              <h3 className="text-2xl font-semibold tracking-tight">How pricing works</h3>
+              <p className="mt-4 leading-relaxed text-black/55">Every build starts with a written quote that states the scope, the price and the timeline.</p>
+              <p className="mt-2 leading-relaxed text-black/55">You pay half when the build starts and half when it launches. Bank transfer is preferred.</p>
+              <p className="mt-2 leading-relaxed text-black/55">Work outside the quote is $150 an hour, and we agree on it in writing before we do it.</p>
+            </div>
+          </Reveal>
+          <Reveal>
+            <h3 className="mt-16 text-2xl font-semibold tracking-tight">Care plans, after launch</h3>
+          </Reveal>
+          <div className="mt-8 grid gap-8 md:grid-cols-3">
+            <Reveal>
+              <div className="h-full rounded-2xl bg-white p-8 text-left shadow-[0_8px_40px_rgba(0,0,0,0.05)]">
+                <h4 className="text-xl font-semibold">Basic</h4>
+                <p className="mt-3 leading-relaxed text-black/55"><span className="text-2xl font-semibold tracking-tight text-black">$300 a month</span>, including hosting up to $50 a month and 1 support hour.</p>
+              </div>
+            </Reveal>
+            <Reveal>
+              <div className="h-full rounded-2xl bg-white p-8 text-left shadow-[0_8px_40px_rgba(0,0,0,0.05)]">
+                <h4 className="text-xl font-semibold">Plus</h4>
+                <p className="mt-3 leading-relaxed text-black/55"><span className="text-2xl font-semibold tracking-tight text-black">$500 a month</span>, including hosting up to $100 a month and 3 support hours.</p>
+              </div>
+            </Reveal>
+            <Reveal>
+              <div className="h-full rounded-2xl bg-white p-8 text-left shadow-[0_8px_40px_rgba(0,0,0,0.05)]">
+                <h4 className="text-xl font-semibold">Pro</h4>
+                <p className="mt-3 leading-relaxed text-black/55"><span className="text-2xl font-semibold tracking-tight text-black">$950 a month</span>, including hosting up to $150 a month and 6 support hours.</p>
+              </div>
+            </Reveal>
+          </div>
+          <Reveal>
+            <div className="mx-auto mt-8 max-w-2xl text-left">
+              <p className="leading-relaxed text-black/55">Hosting and usage above what your plan includes are billed at our cost.</p>
+              <h3 className="mt-12 text-2xl font-semibold tracking-tight">Not included</h3>
+              <p className="mt-4 leading-relaxed text-black/55">Third-party fees, such as app store fees, domain names and paid data, are billed at our cost.</p>
+            </div>
+          </Reveal>
+          <Reveal>
+            <p className="mx-auto mt-16 max-w-2xl text-lg leading-relaxed text-black/70">
+              Your quote is the final word on what you get, when, and what it costs.
+            </p>
+            <a href="mailto:hello@pyrigen.com?subject=Quote%20request" className="mt-8 inline-block rounded-full bg-[var(--accent)] px-6 py-3 font-medium text-white hover:opacity-90">
+              Get a quote
+            </a>
+          </Reveal>
+        </div>
+      </section>
+
       <section className="bg-[var(--bg-muted)] px-6 py-40">
         <div className="mx-auto max-w-3xl text-center">
           <Reveal>
