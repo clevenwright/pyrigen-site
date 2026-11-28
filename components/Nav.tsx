@@ -7,6 +7,7 @@ const links = [
   { id: "namecalled360", label: "NameCalled360" },
   { id: "soulanthem", label: "SoulAnthem" },
   { id: "coming-soon", label: "Coming soon" },
+  { id: "pricing", label: "Pricing" },
   { id: "contact", label: "Contact" },
 ];
 
