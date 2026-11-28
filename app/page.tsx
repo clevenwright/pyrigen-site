@@ -127,6 +127,30 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="loudporch" className="scroll-mt-24 px-6 py-40 text-center">
+        <div className="mx-auto max-w-3xl">
+          <Reveal>
+            <Image src="/logos/loudporch.svg" alt="LoudPorch" width={128} height={128} unoptimized className="mb-6 h-20 w-auto mx-auto sm:h-24" />
+            <p className="text-sm uppercase tracking-[0.2em] text-black/40">Venture 04</p>
+            <p className="mt-4 inline-block rounded-full bg-[#e7f6ee] px-3 py-1 text-xs font-medium uppercase tracking-[0.15em] text-[#0b7a4f]">Live for invited hosts</p>
+            <h3 className="mt-4 text-4xl font-semibold tracking-tight">Loud<span className="text-[#ff7a1a]">Porch</span></h3>
+            <div className="mx-auto mt-3 h-[3px] w-16 rounded-full bg-[#ff7a1a]" />
+            <p className="mt-6 text-xl leading-relaxed text-black/70">
+              Your show, live in one click.
+            </p>
+            <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-black/55">
+              LoudPorch is a live show studio in your browser: the host signs in, starts a show and sends one guest link. Guests join from a computer or phone browser with no app and no account, and the host picks the layout, shares a screen and records the show with one click that tells everyone.
+            </p>
+            <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-black/55">
+              Hosts are let in by invite. Anyone with a guest link can join a show.
+            </p>
+            <a href="https://loudporch.com" className="mt-8 inline-block text-[var(--accent)] hover:underline">
+              Visit loudporch.com
+            </a>
+          </Reveal>
+        </div>
+      </section>
+
       <section id="coming-soon" className="scroll-mt-24 bg-[var(--bg-muted)] px-6 py-40 text-center">
         <div className="mx-auto max-w-6xl">
           <Reveal>
