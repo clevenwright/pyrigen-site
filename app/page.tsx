@@ -234,18 +234,21 @@ export default function Home() {
               <div className="h-full rounded-2xl bg-white p-8 text-left shadow-[0_8px_40px_rgba(0,0,0,0.05)]">
                 <h4 className="text-xl font-semibold">Starter build</h4>
                 <p className="mt-3 text-2xl font-semibold tracking-tight">$7,500</p>
+                <p className="mt-1 text-sm text-black/55">plus sales tax where it applies</p>
               </div>
             </Reveal>
             <Reveal>
               <div className="h-full rounded-2xl bg-white p-8 text-left shadow-[0_8px_40px_rgba(0,0,0,0.05)]">
                 <h4 className="text-xl font-semibold">Standard build</h4>
                 <p className="mt-3 text-2xl font-semibold tracking-tight">$15,000</p>
+                <p className="mt-1 text-sm text-black/55">plus sales tax where it applies</p>
               </div>
             </Reveal>
             <Reveal>
               <div className="h-full rounded-2xl bg-white p-8 text-left shadow-[0_8px_40px_rgba(0,0,0,0.05)]">
                 <h4 className="text-xl font-semibold">Custom build</h4>
                 <p className="mt-3 text-2xl font-semibold tracking-tight">from $30,000</p>
+                <p className="mt-1 text-sm text-black/55">plus sales tax where it applies</p>
               </div>
             </Reveal>
           </div>
@@ -254,7 +257,7 @@ export default function Home() {
               <h3 className="text-2xl font-semibold tracking-tight">How pricing works</h3>
               <p className="mt-4 leading-relaxed text-black/55">Every build starts with a written quote that states the scope, the price and the timeline.</p>
               <p className="mt-2 leading-relaxed text-black/55">You pay half when the build starts and half when it launches. Bank transfer is preferred.</p>
-              <p className="mt-2 leading-relaxed text-black/55">Work outside the quote is $150 an hour, and we agree on it in writing before we do it.</p>
+              <p className="mt-2 leading-relaxed text-black/55">Work outside the quote is $150 an hour, plus sales tax where it applies, and we agree on it in writing before we do it.</p>
             </div>
           </Reveal>
           <Reveal>
