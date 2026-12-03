@@ -142,7 +142,7 @@ export default function Home() {
               LoudPorch is a live show studio in your browser for shows, interviews and podcasts. Guests join from one link, with no app to install and no account.
             </p>
             <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-black/55">
-              Each person is recorded in full quality, your brand goes right on the screen, and AI guests can join the show alongside people.
+              Each person on a computer is recorded in full quality, your brand goes right on the screen, and AI guests can join the show alongside people.
             </p>
             <a href="https://loudporch.com" className="mt-8 inline-block text-[var(--accent)] hover:underline">
               Visit loudporch.com
