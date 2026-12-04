@@ -288,7 +288,7 @@ export default function Home() {
             <h3 className="mt-16 text-2xl font-semibold tracking-tight">Care plans for your finished app</h3>
             <div className="mx-auto mt-6 max-w-2xl text-left">
               <p className="leading-relaxed text-black/55">After we launch your app, a care plan keeps it healthy every month.</p>
-              <p className="mt-2 leading-relaxed text-black/55">Your app runs in your own Base44, Render or Supabase account. Those companies bill you directly for hosting and backups; that is not part of the plan price, and their prices can change. Some plans cost extra to add us (for example, Render needs a Pro workspace to invite us).</p>
+              <p className="mt-2 leading-relaxed text-black/55">Your app runs in your own hosting account, so you own it. Your hosting company bills you directly for hosting and backups; that is not part of the plan price, and their prices can change. Some hosting plans cost extra to add us to your account.</p>
               <p className="mt-6 font-medium text-black/80">Every plan includes:</p>
               <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-black/55">
                 <li>We check that your platform&apos;s backups run. If your platform plan has no backups, we tell you before launch.</li>
