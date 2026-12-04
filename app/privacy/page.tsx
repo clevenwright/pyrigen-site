@@ -64,7 +64,7 @@ export default function Privacy() {
       <p className="mt-4 text-black/60">We may update this policy from time to time. Material changes will be reflected by updating the date above.</p>
 
       <h2 className="mt-12 text-xl font-semibold tracking-tight">Contact</h2>
-      <p className="mt-4 text-black/60">Pyrigen Incorporated, a Texas corporation, Little Elm, Texas. Questions or requests: <a href="mailto:hello@pyrigen.com" className="text-[var(--accent)] hover:underline">hello@pyrigen.com</a></p>
+      <p className="mt-4 text-black/60">Pyrigen Incorporated, a Texas corporation, Little Elm, Texas. Mailing address: 5570 FM 423, Ste 250 #4321, Frisco, TX 75036. Questions or requests: <a href="mailto:hello@pyrigen.com" className="text-[var(--accent)] hover:underline">hello@pyrigen.com</a></p>
 
       <p className="mt-16"><a href="/" className="text-[var(--accent)] hover:underline">&larr; Back to Pyrigen</a></p>
     </main>
