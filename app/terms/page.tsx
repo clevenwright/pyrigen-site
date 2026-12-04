@@ -122,9 +122,7 @@ export default function Terms() {
 
         <h2 className="mt-12 text-xl font-semibold tracking-tight">9. Contact</h2>
         <p className="mt-4 text-black/60">
-          Pyrigen Incorporated, a Texas corporation, Little Elm, Texas.
-          <br />
-          Mailing address: 5570 FM 423, Ste 250 #4321, Frisco, TX 75036
+          Pyrigen Incorporated, a Texas corporation. 5570 FM 423, Ste 250 #4321, Frisco, TX 75036.
           <br />
           Questions:{" "}
           <a href="mailto:support@pyrigen.com" className="text-[var(--accent)] hover:underline">
@@ -147,7 +145,7 @@ export default function Terms() {
       <footer className="px-6 py-12 text-center text-sm text-black/40">
         <div className="border-t border-black/10 pt-8">
           <p className="font-medium text-black/55">Pyrigen Incorporated</p>
-          <p>Little Elm, Texas, USA</p>
+          <p>Frisco, Texas, USA</p>
           <p>
             <a href="mailto:admin@pyrigen.com" className="hover:text-black/70">
               admin@pyrigen.com
