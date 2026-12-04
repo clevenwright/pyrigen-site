@@ -8,7 +8,7 @@ export default function Privacy() {
   return (
     <main className="mx-auto max-w-3xl px-6 pt-32 pb-24">
       <h1 className="text-4xl font-semibold tracking-tight">Privacy Policy</h1>
-      <p className="mt-3 text-sm text-black/40">Last Updated: July 19, 2026</p>
+      <p className="mt-3 text-sm text-black/40">Last Updated: December 4, 2026</p>
 
       <div className="mt-8 rounded-2xl bg-[var(--bg-muted)] p-6 text-black/70">
         <p>
@@ -51,6 +51,11 @@ export default function Privacy() {
         .
       </p>
 
+      <h2 className="mt-12 text-xl font-semibold tracking-tight">Seller texts</h2>
+      <p className="mt-4 text-black/60">
+        If you sell with Pyrigen and sign up for texts, we collect your mobile number, the time you signed up and the words you agreed to. We use them only to send you product updates and seller news, like sales contests and bonuses. We first send one text asking you to reply YES. No texts are sent until you do. Reply STOP to stop or HELP for help. We do not sell or share your number or your sign-up with anyone for their marketing.
+      </p>
+
       <h2 className="mt-12 text-xl font-semibold tracking-tight">Service Providers</h2>
       <p className="mt-4 text-black/60">We keep our corporate operations lean and rely on a small number of service providers: a cloud hosting provider that serves and secures this website, and the SMS delivery provider named above for our appointment messages. These providers process information on our behalf only as needed to provide their services to us, support security and reliability, or comply with legal obligations. We may update our service providers from time to time as our operations evolve.</p>
 
@@ -64,7 +69,7 @@ export default function Privacy() {
       <p className="mt-4 text-black/60">We may update this policy from time to time. Material changes will be reflected by updating the date above.</p>
 
       <h2 className="mt-12 text-xl font-semibold tracking-tight">Contact</h2>
-      <p className="mt-4 text-black/60">Pyrigen Incorporated, a Texas corporation, Little Elm, Texas. Mailing address: 5570 FM 423, Ste 250 #4321, Frisco, TX 75036. Questions or requests: <a href="mailto:hello@pyrigen.com" className="text-[var(--accent)] hover:underline">hello@pyrigen.com</a></p>
+      <p className="mt-4 text-black/60">Pyrigen Incorporated, 5570 FM 423, Ste 250 #4321, Frisco, TX 75036. Questions or requests: <a href="mailto:hello@pyrigen.com" className="text-[var(--accent)] hover:underline">hello@pyrigen.com</a></p>
 
       <p className="mt-16"><a href="/" className="text-[var(--accent)] hover:underline">&larr; Back to Pyrigen</a></p>
     </main>
