@@ -249,6 +249,9 @@ export default function Home() {
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-black/55">
               We design and build AI tools and apps for your business.
             </p>
+            <a href="https://quote-app-75v3.onrender.com/plan" className="mt-8 inline-block rounded-full bg-[var(--accent)] px-6 py-3 font-medium text-white hover:opacity-90">
+              Plan your project
+            </a>
           </Reveal>
           <Reveal>
             <h3 className="mt-16 text-2xl font-semibold tracking-tight">Builds</h3>
@@ -331,9 +334,13 @@ export default function Home() {
             <p className="mx-auto mt-16 max-w-2xl text-lg leading-relaxed text-black/70">
               Your quote is the final word on what you get, when, and what it costs.
             </p>
-            <a href="mailto:hello@pyrigen.com?subject=Quote%20request" className="mt-8 inline-block rounded-full bg-[var(--accent)] px-6 py-3 font-medium text-white hover:opacity-90">
-              Get a quote
+            <a href="https://quote-app-75v3.onrender.com/plan" className="mt-8 inline-block rounded-full bg-[var(--accent)] px-6 py-3 font-medium text-white hover:opacity-90">
+              Plan your project
             </a>
+            <p className="mt-4 text-sm text-black/55">
+              Prefer email?{" "}
+              <a href="mailto:hello@pyrigen.com?subject=Quote%20request" className="text-[var(--accent)] hover:underline">Ask for a quote</a>
+            </p>
           </Reveal>
         </div>
       </section>
