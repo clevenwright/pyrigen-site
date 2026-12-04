@@ -111,6 +111,8 @@ export default function Terms() {
         <p className="mt-4 text-black/60">
           Pyrigen Incorporated, a Texas corporation, Little Elm, Texas.
           <br />
+          Mailing address: 5570 FM 423, Ste 250 #4321, Frisco, TX 75036
+          <br />
           Questions:{" "}
           <a href="mailto:support@pyrigen.com" className="text-[var(--accent)] hover:underline">
             support@pyrigen.com
