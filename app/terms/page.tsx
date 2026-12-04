@@ -9,7 +9,7 @@ export default function Terms() {
     <>
       <main className="mx-auto max-w-3xl px-6 pt-32 pb-24">
         <h1 className="text-4xl font-semibold tracking-tight">Terms and Conditions</h1>
-        <p className="mt-3 text-sm text-black/40">Effective date: July 20, 2026</p>
+        <p className="mt-3 text-sm text-black/40">Effective date: December 4, 2026</p>
 
         <p className="mt-8 text-lg leading-relaxed text-black/60">
           These Terms and Conditions, referred to as the Terms, govern your use of the Pyrigen services
@@ -74,6 +74,19 @@ export default function Terms() {
           </a>
           . We do not sell or share mobile information with third parties or affiliates for their marketing or
           promotional purposes.
+        </p>
+
+        <h2 className="mt-12 text-xl font-semibold tracking-tight">Seller texts</h2>
+        <p className="mt-4 text-black/60">
+          If you sell with Pyrigen, you can sign up for texts with product updates and seller news, like sales
+          contests and bonuses. About 1 to 4 texts a month. Signing up is optional. You do not need it to sell
+          with Pyrigen or to buy anything. After you sign up, we text you once to confirm. Reply YES to start.
+          Message and data rates may apply. Reply STOP to stop or HELP for help, or email{" "}
+          <a href="mailto:hello@pyrigen.com" className="text-[var(--accent)] hover:underline">
+            hello@pyrigen.com
+          </a>
+          . Carriers are not liable for delayed or undelivered messages. The full rules for any contest or bonus
+          are in RevThunder; a text is only a notice.
         </p>
 
         <h2 className="mt-12 text-xl font-semibold tracking-tight">
