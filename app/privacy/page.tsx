@@ -63,7 +63,7 @@ export default function Privacy() {
       </p>
 
       <h2 className="mt-12 text-xl font-semibold tracking-tight">Service Providers</h2>
-      <p className="mt-4 text-black/60">We keep our corporate operations lean and rely on a small number of service providers: a cloud hosting provider that serves and secures this website, the SMS delivery provider named above, and an email service provider for the emails described above for our appointment messages. These providers process information on our behalf only as needed to provide their services to us, support security and reliability, or comply with legal obligations. We may update our service providers from time to time as our operations evolve.</p>
+      <p className="mt-4 text-black/60">We keep our corporate operations lean and rely on a small number of service providers: a cloud hosting provider that serves and secures this website, the SMS delivery provider named above for our appointment messages, and an email service provider for the emails described above. These providers process information on our behalf only as needed to provide their services to us, support security and reliability, or comply with legal obligations. We may update our service providers from time to time as our operations evolve.</p>
 
       <h2 className="mt-12 text-xl font-semibold tracking-tight">Data Retention and Your Choices</h2>
       <p className="mt-4 text-black/60">We keep information only as long as needed for the purposes described here or as required by law. You may ask us to access, correct, or delete information you have sent us by emailing the address below, and you can stop appointment texts at any time by replying STOP. We will respond consistent with applicable law.</p>
