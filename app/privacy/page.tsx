@@ -8,7 +8,7 @@ export default function Privacy() {
   return (
     <main className="mx-auto max-w-3xl px-6 pt-32 pb-24">
       <h1 className="text-4xl font-semibold tracking-tight">Privacy Policy</h1>
-      <p className="mt-3 text-sm text-black/40">Last Updated: December 4, 2026</p>
+      <p className="mt-3 text-sm text-black/40">Last Updated: December 5, 2026</p>
 
       <div className="mt-8 rounded-2xl bg-[var(--bg-muted)] p-6 text-black/70">
         <p>
@@ -54,6 +54,12 @@ export default function Privacy() {
       <h2 className="mt-12 text-xl font-semibold tracking-tight">Seller texts</h2>
       <p className="mt-4 text-black/60">
         If you sell with Pyrigen and sign up for texts, we collect your mobile number, the time you signed up and the words you agreed to. We use them only to send you product updates and seller news, like sales contests and bonuses. We first send one text asking you to reply YES. No texts are sent until you do. Reply STOP to stop or HELP for help. We do not sell or share your number or your sign-up with anyone for their marketing.
+      </p>
+
+      <h2 className="mt-12 text-xl font-semibold tracking-tight">Email</h2>
+      <p className="mt-4 text-black/60">
+        We send email through an email service provider. Our emails include a small invisible image and links that pass through the provider, so the provider can tell us whether an email was delivered, whether it was opened, and whether a link was clicked, with the time and the type of device or email app. We use this to make sure our emails arrive and to improve them. We do not sell this information. Most email apps let you turn off images, which stops open tracking. You can also email{" "}
+        <a href="mailto:admin@pyrigen.com" className="text-[var(--accent)] hover:underline">admin@pyrigen.com</a> to ask what we hold about you.
       </p>
 
       <h2 className="mt-12 text-xl font-semibold tracking-tight">Service Providers</h2>
