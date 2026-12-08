@@ -1,4 +1,4 @@
-import { book, isConfigured } from "@/lib/meet";
+import { book, humanCheck, isConfigured } from "@/lib/meet";
 
 export const dynamic = "force-dynamic";
 
@@ -29,6 +29,7 @@ export async function POST(req: Request) {
   if (name.length < 2) return Response.json({ ok: false, reason: "name" }, { status: 400 });
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return Response.json({ ok: false, reason: "email" }, { status: 400 });
   if (!Number.isFinite(startMs)) return Response.json({ ok: false, reason: "start" }, { status: 400 });
+  if (!(await humanCheck(String(body.turnstile || ""), ip))) return Response.json({ ok: false, reason: "human" }, { status: 400 });
 
   try {
     const result = await book({ startMs, name, email, notes, timeZone });

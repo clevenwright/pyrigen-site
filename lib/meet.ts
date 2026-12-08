@@ -7,6 +7,10 @@
 //   on admin@pyrigen.com, so every open time is also checked against the free/busy
 //   of each mailbox in MEET_BUSY_MAILBOXES. A time busy on either one is never shown.
 // - Bookings sends the confirmation email with the Teams link. We send no email.
+// - Security review END-SEC (8 Dec 11:31): own Entra app, calendar read fenced to cwright@ and
+//   admin@ in Exchange; Turnstile bot check; daily cap; refuse when the per-email check cannot run;
+//   calendar by id only; open times reused for about a minute. The app can also reach Pyrigen's
+//   other Bookings calendars (Bookings cannot be fenced to one); Security accepted that.
 // - Same Microsoft Graph pattern as NameCalled360 (BeKnown360 base44/shared/booking.ts)
 //   and VoiceReason coach-booking, rebuilt here as server code on pyrigen.com.
 // - Secrets live only in Vercel environment settings. No secret, token or client id
@@ -22,9 +26,11 @@ export function settings() {
     tenant: (env.MS_TENANT_ID || "").trim(),
     client: (env.MS_CLIENT_ID || "").trim(),
     secret: (env.MS_CLIENT_SECRET || "").trim(),
+    // The one booking calendar this page may use, by its id (Security, 8 Dec).
     businessId: (env.MEET_BUSINESS_ID || "").trim(),
-    businessName: (env.MEET_BUSINESS_NAME || "Meeting with Cleven").trim(),
     staffEmail: (env.MEET_STAFF_EMAIL || "cwright@pyrigen.com").trim().toLowerCase(),
+    dailyCap: Math.max(1, Number(env.MEET_DAILY_CAP) || 8),
+    turnstileSecret: (env.TURNSTILE_SECRET_KEY || "").trim(),
     busyMailboxes: (env.MEET_BUSY_MAILBOXES || "cwright@pyrigen.com,admin@pyrigen.com")
       .split(",")
       .map((m) => m.trim().toLowerCase())
@@ -34,7 +40,7 @@ export function settings() {
 
 export function isConfigured() {
   const s = settings();
-  return Boolean(s.tenant && s.client && s.secret);
+  return Boolean(s.tenant && s.client && s.secret && s.businessId && s.turnstileSecret);
 }
 
 let tokenCache = { token: "", expires: 0 };
@@ -96,16 +102,7 @@ let setupCache: { at: number; value: Setup | null } = { at: 0, value: null };
 async function setup(): Promise<Setup> {
   if (setupCache.value && Date.now() - setupCache.at < 10 * 60_000) return setupCache.value;
   const s = settings();
-  let businessId = s.businessId;
-  if (!businessId) {
-    const list = await graph("/solutions/bookingBusinesses");
-    if (!list.ok) throw new Error(`could not list booking calendars (${list.status})`);
-    const found = (list.data.value || []).find(
-      (b: { displayName?: string }) => String(b.displayName || "").trim().toLowerCase() === s.businessName.toLowerCase(),
-    );
-    if (!found) throw new Error("the Meeting with Cleven booking calendar was not found");
-    businessId = String(found.id);
-  }
+  const businessId = s.businessId;
   const base = `/solutions/bookingBusinesses/${encodeURIComponent(businessId)}`;
   const [services, staff] = await Promise.all([graph(`${base}/services`), graph(`${base}/staffMembers`)]);
   if (!services.ok || !staff.ok) throw new Error("could not read the booking calendar setup");
@@ -179,7 +176,17 @@ async function busyBlocks(from: number, to: number) {
 
 export type Slot = { start: string };
 
-export async function openSlots(): Promise<Slot[]> {
+let slotCache: { at: number; slots: Slot[] } = { at: 0, slots: [] };
+
+// Open times are reused for about a minute so heavy traffic does not hammer Microsoft (Security, 8 Dec).
+export async function openSlots(fresh = false): Promise<Slot[]> {
+  if (!fresh && slotCache.at && Date.now() - slotCache.at < 60_000) return slotCache.slots;
+  const slots = await computeSlots();
+  slotCache = { at: Date.now(), slots };
+  return slots;
+}
+
+async function computeSlots(): Promise<Slot[]> {
   const cfg = await setup();
   const now = Date.now();
   const from = now;
@@ -223,6 +230,27 @@ const WINDOWS: Record<string, string> = {
   UTC: "UTC",
 };
 
+// Cloudflare Turnstile bot check (Security, 8 Dec). No answer from Cloudflare means no booking.
+export async function humanCheck(tokenFromPage: string, ip: string) {
+  const s = settings();
+  if (!tokenFromPage) return false;
+  const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+    method: "POST",
+    headers: { "content-type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ secret: s.turnstileSecret, response: tokenFromPage, remoteip: ip }),
+    cache: "no-store",
+  }).catch(() => null);
+  if (!res || !res.ok) return false;
+  const data = await res.json().catch(() => ({}));
+  return data.success === true;
+}
+
+const PAGE_TAG = "Booked on pyrigen.com/meet";
+
+function chicagoDay(ms: number) {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago" }).format(new Date(ms));
+}
+
 export async function book(input: { startMs: number; name: string; email: string; notes: string; timeZone: string }) {
   const cfg = await setup();
   const base = `/solutions/bookingBusinesses/${encodeURIComponent(cfg.businessId)}`;
@@ -234,15 +262,25 @@ export async function book(input: { startMs: number; name: string; email: string
       new Date(now + WINDOW_DAYS * 86_400_000).toISOString(),
     )}`,
   );
-  if (upcoming.ok) {
-    const mine = (upcoming.data.value || []).some((a: { customers?: { emailAddress?: string }[] }) =>
-      (a.customers || []).some((c) => String(c.emailAddress || "").toLowerCase() === input.email.toLowerCase()),
-    );
-    if (mine) return { ok: false as const, reason: "already" as const };
-  }
+  // If this check cannot run, nothing is booked (Security, 8 Dec).
+  if (!upcoming.ok) throw new Error(`could not check upcoming meetings (${upcoming.status})`);
+  type Appt = { customers?: { emailAddress?: string }[]; additionalInformation?: string; createdDateTime?: string };
+  const list: Appt[] = upcoming.data.value || [];
+  const mine = list.some((a) =>
+    (a.customers || []).some((c) => String(c.emailAddress || "").toLowerCase() === input.email.toLowerCase()),
+  );
+  if (mine) return { ok: false as const, reason: "already" as const };
+
+  // Daily cap on new bookings from this page (MEET_DAILY_CAP, default 8). When Microsoft does not
+  // say when a meeting was made, every upcoming page booking counts, which only makes the cap stricter.
+  const today = chicagoDay(now);
+  const madeToday = list.filter(
+    (a) => String(a.additionalInformation || "").includes(PAGE_TAG) && (!a.createdDateTime || chicagoDay(Date.parse(a.createdDateTime)) === today),
+  ).length;
+  if (madeToday >= settings().dailyCap) return { ok: false as const, reason: "full_today" as const };
 
   // The time must still be open on every calendar right now.
-  const open = await openSlots();
+  const open = await openSlots(true);
   if (!open.some((s) => Date.parse(s.start) === input.startMs)) return { ok: false as const, reason: "taken" as const };
 
   const windows = WINDOWS[input.timeZone];
@@ -251,6 +289,7 @@ export async function book(input: { startMs: number; name: string; email: string
     body: {
       "@odata.type": "#microsoft.graph.bookingAppointment",
       isLocationOnline: true,
+      additionalInformation: PAGE_TAG,
       optOutOfCustomerEmail: false,
       smsNotificationsEnabled: false,
       serviceId: cfg.serviceId,
@@ -269,7 +308,10 @@ export async function book(input: { startMs: number; name: string; email: string
       ],
     },
   });
-  if (res.ok) return { ok: true as const, durationMin: cfg.durationMin };
+  if (res.ok) {
+    slotCache = { at: 0, slots: [] };
+    return { ok: true as const, durationMin: cfg.durationMin };
+  }
   if (res.status === 409) return { ok: false as const, reason: "taken" as const };
   throw new Error(`the booking calendar would not take this time (${res.status})`);
 }

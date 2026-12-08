@@ -1,8 +1,57 @@
 "use client";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 type Slot = { start: string };
 type Stage = "loading" | "pick" | "form" | "sending" | "done" | "error";
+
+type TurnstileApi = {
+  render: (el: HTMLElement, opts: Record<string, unknown>) => string;
+  reset: (id?: string) => void;
+  remove: (id: string) => void;
+};
+declare global {
+  interface Window {
+    turnstile?: TurnstileApi;
+  }
+}
+
+const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
+
+// Cloudflare Turnstile bot check (Security, 8 Dec). Usually invisible; sometimes asks for one click.
+function HumanCheck({ onToken, resetKey }: { onToken: (t: string) => void; resetKey: number }) {
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    let id = "";
+    let stopped = false;
+    const draw = () => {
+      if (stopped || !box.current || !window.turnstile) return;
+      id = window.turnstile.render(box.current, {
+        sitekey: SITE_KEY,
+        theme: "dark",
+        callback: (t: string) => onToken(t),
+        "expired-callback": () => onToken(""),
+        "error-callback": () => onToken(""),
+      });
+    };
+    if (window.turnstile) draw();
+    else {
+      let tag = document.getElementById("cf-turnstile-js") as HTMLScriptElement | null;
+      if (!tag) {
+        tag = document.createElement("script");
+        tag.id = "cf-turnstile-js";
+        tag.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+        tag.async = true;
+        document.head.appendChild(tag);
+      }
+      tag.addEventListener("load", draw);
+    }
+    return () => {
+      stopped = true;
+      if (id && window.turnstile) window.turnstile.remove(id);
+    };
+  }, [onToken, resetKey]);
+  return <div ref={box} className="mt-6 min-h-[65px]" />;
+}
 
 const zone = () => {
   try {
@@ -21,6 +70,9 @@ export default function Meet() {
   const [pick, setPick] = useState("");
   const [msg, setMsg] = useState("");
   const [form, setForm] = useState({ name: "", email: "", notes: "", website: "" });
+  const [human, setHuman] = useState("");
+  const [checkRound, setCheckRound] = useState(0);
+  const gotToken = useCallback((t: string) => setHuman(t), []);
 
   const dayKey = (iso: string) =>
     new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(iso));
@@ -79,7 +131,7 @@ export default function Meet() {
       const res = await fetch("/api/meet/book", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ ...form, start: pick, timezone: tz, elapsed_ms: Date.now() - opened.current }),
+        body: JSON.stringify({ ...form, start: pick, timezone: tz, elapsed_ms: Date.now() - opened.current, turnstile: human }),
       });
       const data = await res.json();
       if (data.ok) return setStage("done");
@@ -89,8 +141,13 @@ export default function Meet() {
         taken: "Someone just took that time. Please pick another one.",
         already: "You already have a meeting with Cleven coming up. Your confirmation email has the Teams link.",
         slow_down: "That was a lot of tries in a short time. Please wait a few minutes, then try again.",
+        human: "The quick security check did not go through. It has reset above, so please try booking again.",
+        full_today: "Cleven's meetings for today are all booked. Please come back tomorrow to pick a time, since new times open every day.",
       };
       setMsg(reasons[data.reason] || "The calendar did not take that time. Please try again.");
+      // Each check token works once, so get a fresh one for the next try.
+      setHuman("");
+      setCheckRound((n) => n + 1);
       if (data.reason === "taken") {
         setPick("");
         await load(true);
@@ -99,6 +156,8 @@ export default function Meet() {
       setStage("form");
     } catch {
       setMsg("The calendar did not take that time. Please try again.");
+      setHuman("");
+      setCheckRound((n) => n + 1);
       setStage("form");
     }
   }
@@ -228,8 +287,9 @@ export default function Meet() {
                 </label>
                 <input tabIndex={-1} autoComplete="off" aria-hidden="true" value={form.website} onChange={(e) => setForm({ ...form, website: e.target.value })} className="hidden" name="website" />
               </div>
+              <HumanCheck onToken={gotToken} resetKey={checkRound} />
               {msg && <p className="mt-6 text-white/75">{msg}</p>}
-              <button disabled={stage === "sending"} className={`mt-8 ${glowBtn}`}>
+              <button disabled={stage === "sending" || !human} className={`mt-8 ${glowBtn}`}>
                 {stage === "sending" ? "Booking..." : "Book this time"}
               </button>
             </form>
