@@ -43,6 +43,18 @@ export default function RootLayout({
       "@type": "Person",
       name: "Cleven Wright",
     },
+    brand: [
+      { "@type": "Brand", name: "VoiceReason.AI", url: "https://voicereason.ai" },
+      { "@type": "Brand", name: "NameCalled360", url: "https://namecalled360.com" },
+      { "@type": "Brand", name: "SoulAnthem", url: "https://soulanthem.ai" },
+      { "@type": "Brand", name: "LoudPorch", url: "https://loudporch.com" },
+      { "@type": "Brand", name: "ProveMastery", url: "https://provemastery.ai" },
+      { "@type": "Brand", name: "TrendCast360", url: "https://trendcast360.com" },
+      { "@type": "Brand", name: "RevThunder", url: "https://revthunder.com" },
+      { "@type": "Brand", name: "ShoulderOwl", url: "https://shoulderowl.com" },
+      { "@type": "Brand", name: "WatchMeSell", url: "https://watchmesell.com" },
+      { "@type": "Brand", name: "Bookawake", url: "https://bookawake.com" },
+    ],
   };
 
   const faqJsonLd = {

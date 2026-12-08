@@ -38,7 +38,7 @@ export default function Home() {
               Practice the conversation that decides what happens next.
             </p>
             <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-black/55">
-              VoiceReason.AI is spoken practice with incredibly lifelike AI that sounds human. You talk it through out loud with someone who pushes back like the real thing, a live coach guides you during the call, and afterward you get a scorecard and expert feedback on where you held and where you folded.
+              VoiceReason.AI is practice on a real phone call, from the phone in your pocket, with incredibly lifelike AI that sounds human and pushes back like the real thing. A live AI coach comes on the same call to help you get better while every answer is still fresh, and afterward you get a scorecard and expert feedback on where you held and where you folded.
             </p>
             <div className="mx-auto mt-10 grid max-w-2xl gap-6 text-left sm:grid-cols-2">
               <div className="h-full rounded-2xl bg-white p-8 text-left shadow-[0_8px_40px_rgba(0,0,0,0.05)]">
@@ -151,22 +151,46 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="coming-soon" className="scroll-mt-24 px-6 py-40 text-center">
+      <section id="revthunder" className="scroll-mt-24 px-6 py-40 text-center">
+        <div className="mx-auto max-w-3xl">
+          <Reveal>
+            <Image src="/logos/revthunder.svg" alt="RevThunder" width={64} height={64} unoptimized className="mb-6 h-20 w-auto mx-auto sm:h-24" />
+            <p className="text-sm uppercase tracking-[0.2em] text-black/40">Venture 05</p>
+            <p className="mt-4 inline-block rounded-full bg-[#e7f6ee] px-3 py-1 text-xs font-medium uppercase tracking-[0.15em] text-[#0b7a4f]">Live today, by invitation</p>
+            <h3 className="mt-4 text-4xl font-semibold tracking-tight">Rev<span className="text-[#0e9fb8]">Thunder</span></h3>
+            <div className="mx-auto mt-3 h-[3px] w-16 rounded-full bg-[#22D3EE]" />
+            <p className="mt-6 text-xl leading-relaxed text-black/70">
+              Every revenue stream, one place to grow it.
+            </p>
+            <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-black/55">
+              RevThunder is the revenue platform for approved sales partners, affiliates and agencies. It finds companies that fit, tells each seller who to reach today and what to say, and tracks every deal and every commission.
+            </p>
+            <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-black/55">
+              It is open by invitation: every seller is approved before they join.
+            </p>
+            <a href="https://revthunder.com" className="mt-8 inline-block text-[var(--accent)] hover:underline">
+              Visit revthunder.com
+            </a>
+          </Reveal>
+        </div>
+      </section>
+
+      <section id="coming-soon" className="scroll-mt-24 bg-[var(--bg-muted)] px-6 py-40 text-center">
         <div className="mx-auto max-w-6xl">
           <Reveal>
             <h2 className="text-[clamp(1.75rem,4vw,3rem)] font-semibold leading-tight tracking-tight">
               Coming soon
             </h2>
           </Reveal>
-          <div className="mt-16 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-16 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
             <Reveal>
               <div className="flex h-full flex-col rounded-2xl bg-white p-8 text-left shadow-[0_8px_40px_rgba(0,0,0,0.05)]">
                 <Image src="/provemastery_seal.png" alt="ProveMastery" width={512} height={512} className="h-12 w-auto self-start" />
                 <p className="mt-6 self-start rounded-full bg-black/5 px-3 py-1 text-xs font-medium uppercase tracking-[0.15em] text-black/50">Coming soon</p>
                 <h3 className="mt-4 text-xl font-semibold">ProveMastery</h3>
-                <p className="mt-2 font-semibold text-black/70">Turn learning into proof of skill.</p>
-                <p className="mt-4 flex-1 leading-relaxed text-black/55">An AI training platform that takes learners from first exposure to proven skill, and ends with a verifiable Mastery Proof Report that shows someone can actually do the thing.</p>
-                <a href="https://provemastery.ai" className="mt-6 inline-block text-[var(--accent)] hover:underline">Preview provemastery.ai</a>
+                <p className="mt-2 font-semibold text-black/70">Don&apos;t just learn it. Prove you&apos;ve mastered it.</p>
+                <p className="mt-4 flex-1 leading-relaxed text-black/55">An AI training platform that helps people learn anything so it truly sticks, then earn a verifiable Mastery Proof Report that shows they can actually do it.</p>
+                <a href="https://provemastery.ai" className="mt-6 inline-block text-[var(--accent)] hover:underline">Join the waitlist at provemastery.ai</a>
               </div>
             </Reveal>
             <Reveal>
@@ -181,22 +205,32 @@ export default function Home() {
             </Reveal>
             <Reveal>
               <div className="flex h-full flex-col rounded-2xl bg-white p-8 text-left shadow-[0_8px_40px_rgba(0,0,0,0.05)]">
-                <Image src="/logos/revthunder.svg" alt="RevThunder" width={64} height={64} unoptimized className="h-12 w-auto self-start" />
-                <p className="mt-6 self-start rounded-full bg-black/5 px-3 py-1 text-xs font-medium uppercase tracking-[0.15em] text-black/50">Coming soon</p>
-                <h3 className="mt-4 text-xl font-semibold">RevThunder</h3>
-                <p className="mt-2 font-semibold text-black/70">Find the right people. Say the right thing. Get paid for it.</p>
-                <p className="mt-4 flex-1 leading-relaxed text-black/55">RevThunder is the revenue platform for sales partners, affiliates and agencies. It finds companies that fit, tells you who to reach today and what to say, and tracks every deal and commission.</p>
-                <a href="https://revthunder.com" className="mt-6 inline-block text-[var(--accent)] hover:underline">Visit revthunder.com</a>
-              </div>
-            </Reveal>
-            <Reveal>
-              <div className="flex h-full flex-col rounded-2xl bg-white p-8 text-left shadow-[0_8px_40px_rgba(0,0,0,0.05)]">
                 <Image src="/logos/shoulderowl.svg" alt="ShoulderOwl" width={64} height={50} unoptimized className="h-12 w-auto self-start" />
                 <p className="mt-6 self-start rounded-full bg-black/5 px-3 py-1 text-xs font-medium uppercase tracking-[0.15em] text-black/50">Coming soon</p>
                 <h3 className="mt-4 text-xl font-semibold">ShoulderOwl</h3>
                 <p className="mt-2 font-semibold text-black/70">The AI that rides on your shoulder.</p>
                 <p className="mt-4 flex-1 leading-relaxed text-black/55">ShoulderOwl listens to your calls and meetings and coaches you in real time on your screen. When you need backup, its AI speaks up with the facts you gave it.</p>
                 <a href="https://shoulderowl.com" className="mt-6 inline-block text-[var(--accent)] hover:underline">Visit shoulderowl.com</a>
+              </div>
+            </Reveal>
+            <Reveal>
+              <div className="flex h-full flex-col rounded-2xl bg-white p-8 text-left shadow-[0_8px_40px_rgba(0,0,0,0.05)]">
+                <Image src="/logos/watchmesell.svg" alt="WatchMeSell" width={64} height={64} unoptimized className="h-12 w-auto self-start" />
+                <p className="mt-6 self-start rounded-full bg-black/5 px-3 py-1 text-xs font-medium uppercase tracking-[0.15em] text-black/50">Coming soon</p>
+                <h3 className="mt-4 text-xl font-semibold">WatchMeSell</h3>
+                <p className="mt-2 font-semibold text-black/70">Don&apos;t tell them you can sell. Show them.</p>
+                <p className="mt-4 flex-1 leading-relaxed text-black/55">Salespeople record a short pitch, share their own reel link, and let businesses watch them sell before they ever call. It is free for salespeople, every job shows the real pay deal, and roles can be full time, part time or contract.</p>
+                <a href="https://watchmesell.com" className="mt-6 inline-block text-[var(--accent)] hover:underline">Visit watchmesell.com</a>
+              </div>
+            </Reveal>
+            <Reveal>
+              <div className="flex h-full flex-col rounded-2xl bg-white p-8 text-left shadow-[0_8px_40px_rgba(0,0,0,0.05)]">
+                <Image src="/logos/bookawake.svg" alt="Bookawake" width={104} height={92} unoptimized className="h-12 w-auto self-start" />
+                <p className="mt-6 self-start rounded-full bg-black/5 px-3 py-1 text-xs font-medium uppercase tracking-[0.15em] text-black/50">Coming soon</p>
+                <h3 className="mt-4 text-xl font-semibold">Bookawake</h3>
+                <p className="mt-2 font-semibold text-black/70">Read, listen and talk with a book, in the author&apos;s own words.</p>
+                <p className="mt-4 flex-1 leading-relaxed text-black/55">Bookawake turns an author&apos;s approved book into something readers can read, listen to and ask questions of. Every answer comes from the book and shows the passage it came from, and the author decides what it knows.</p>
+                <a href="https://bookawake.com" className="mt-6 inline-block text-[var(--accent)] hover:underline">Visit bookawake.com</a>
               </div>
             </Reveal>
           </div>
