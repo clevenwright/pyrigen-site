@@ -1,0 +1,275 @@
+// "Meeting with Cleven" booking (Cleven 8 Dec 2026, built by the Website / GTM lane).
+//
+// Why it works this way:
+// - The calendar is the Microsoft Bookings page "Meeting with Cleven" on Pyrigen's
+//   Microsoft 365. It is set to "No self-service", so the only way in is this page.
+// - Bookings only knows the staff member's own calendar. Cleven also keeps meetings
+//   on admin@pyrigen.com, so every open time is also checked against the free/busy
+//   of each mailbox in MEET_BUSY_MAILBOXES. A time busy on either one is never shown.
+// - Bookings sends the confirmation email with the Teams link. We send no email.
+// - Same Microsoft Graph pattern as NameCalled360 (BeKnown360 base44/shared/booking.ts)
+//   and VoiceReason coach-booking, rebuilt here as server code on pyrigen.com.
+// - Secrets live only in Vercel environment settings. No secret, token or client id
+//   is ever written to a log or a response.
+
+const GRAPH = "https://graph.microsoft.com/v1.0";
+export const WINDOW_DAYS = 21;
+const LEAD_HOURS = 4;
+
+export function settings() {
+  const env = process.env;
+  return {
+    tenant: (env.MS_TENANT_ID || "").trim(),
+    client: (env.MS_CLIENT_ID || "").trim(),
+    secret: (env.MS_CLIENT_SECRET || "").trim(),
+    businessId: (env.MEET_BUSINESS_ID || "").trim(),
+    businessName: (env.MEET_BUSINESS_NAME || "Meeting with Cleven").trim(),
+    staffEmail: (env.MEET_STAFF_EMAIL || "cwright@pyrigen.com").trim().toLowerCase(),
+    busyMailboxes: (env.MEET_BUSY_MAILBOXES || "cwright@pyrigen.com,admin@pyrigen.com")
+      .split(",")
+      .map((m) => m.trim().toLowerCase())
+      .filter(Boolean),
+  };
+}
+
+export function isConfigured() {
+  const s = settings();
+  return Boolean(s.tenant && s.client && s.secret);
+}
+
+let tokenCache = { token: "", expires: 0 };
+
+async function token() {
+  const s = settings();
+  if (tokenCache.token && tokenCache.expires > Date.now() + 60_000) return tokenCache.token;
+  const res = await fetch(`https://login.microsoftonline.com/${encodeURIComponent(s.tenant)}/oauth2/v2.0/token`, {
+    method: "POST",
+    headers: { "content-type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      client_id: s.client,
+      client_secret: s.secret,
+      scope: "https://graph.microsoft.com/.default",
+      grant_type: "client_credentials",
+    }),
+    cache: "no-store",
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.access_token) throw new Error(`sign-in to Microsoft failed (${res.status})`);
+  tokenCache = { token: data.access_token, expires: Date.now() + Number(data.expires_in || 3000) * 1000 };
+  return tokenCache.token;
+}
+
+async function graph(path: string, init: { method?: string; body?: unknown; headers?: Record<string, string> } = {}) {
+  const res = await fetch(`${GRAPH}${path}`, {
+    method: init.method || "GET",
+    headers: {
+      authorization: `Bearer ${await token()}`,
+      "content-type": "application/json",
+      ...(init.headers || {}),
+    },
+    body: init.body === undefined ? undefined : JSON.stringify(init.body),
+    cache: "no-store",
+  });
+  const data = await res.json().catch(() => ({}));
+  return { ok: res.ok, status: res.status, data };
+}
+
+// "2026-12-08T17:00:00.0000000" (UTC, no zone) <-> milliseconds
+function utcNaive(ms: number) {
+  return new Date(ms).toISOString().replace("Z", "");
+}
+function parseUtc(dt: { dateTime?: string; timeZone?: string } | string | undefined) {
+  const raw = typeof dt === "string" ? dt : dt?.dateTime;
+  if (!raw) return null;
+  const ms = Date.parse(/Z|[+-]\d\d:?\d\d$/.test(raw) ? raw : `${raw}Z`);
+  return Number.isFinite(ms) ? ms : null;
+}
+function minutes(iso: string | undefined, fallback: number) {
+  const m = /PT(?:(\d+)H)?(?:(\d+)M)?/.exec(iso || "");
+  if (!m) return fallback;
+  return Number(m[1] || 0) * 60 + Number(m[2] || 0) || fallback;
+}
+
+type Setup = { businessId: string; serviceId: string; staffId: string; durationMin: number; preMin: number; postMin: number };
+let setupCache: { at: number; value: Setup | null } = { at: 0, value: null };
+
+async function setup(): Promise<Setup> {
+  if (setupCache.value && Date.now() - setupCache.at < 10 * 60_000) return setupCache.value;
+  const s = settings();
+  let businessId = s.businessId;
+  if (!businessId) {
+    const list = await graph("/solutions/bookingBusinesses");
+    if (!list.ok) throw new Error(`could not list booking calendars (${list.status})`);
+    const found = (list.data.value || []).find(
+      (b: { displayName?: string }) => String(b.displayName || "").trim().toLowerCase() === s.businessName.toLowerCase(),
+    );
+    if (!found) throw new Error("the Meeting with Cleven booking calendar was not found");
+    businessId = String(found.id);
+  }
+  const base = `/solutions/bookingBusinesses/${encodeURIComponent(businessId)}`;
+  const [services, staff] = await Promise.all([graph(`${base}/services`), graph(`${base}/staffMembers`)]);
+  if (!services.ok || !staff.ok) throw new Error("could not read the booking calendar setup");
+  const service = (services.data.value || [])[0];
+  const member = (staff.data.value || []).find(
+    (m: { emailAddress?: string }) => String(m.emailAddress || "").toLowerCase() === s.staffEmail,
+  );
+  if (!service || !member) throw new Error("the booking calendar has no service or no staff member for Cleven");
+  const value = {
+    businessId,
+    serviceId: String(service.id),
+    staffId: String(member.id),
+    durationMin: minutes(service.defaultDuration, 30),
+    preMin: minutes(service.preBuffer, 0),
+    postMin: minutes(service.postBuffer, 0),
+  };
+  setupCache = { at: Date.now(), value };
+  return value;
+}
+
+async function openBlocks(cfg: Setup, from: number, to: number) {
+  const res = await graph(`/solutions/bookingBusinesses/${encodeURIComponent(cfg.businessId)}/getStaffAvailability`, {
+    method: "POST",
+    body: {
+      staffIds: [cfg.staffId],
+      startDateTime: { dateTime: utcNaive(from), timeZone: "UTC" },
+      endDateTime: { dateTime: utcNaive(to), timeZone: "UTC" },
+    },
+  });
+  if (!res.ok) throw new Error(`the booking calendar would not say when Cleven is free (${res.status})`);
+  const blocks: { start: number; end: number }[] = [];
+  for (const entry of res.data.value || []) {
+    for (const item of entry.availabilityItems || []) {
+      const status = String(item.status || "").toLowerCase();
+      if (status && status !== "available" && status !== "slotsavailable" && status !== "slotavailable") continue;
+      const start = parseUtc(item.startDateTime);
+      const end = parseUtc(item.endDateTime);
+      if (start != null && end != null && end > start) blocks.push({ start, end });
+    }
+  }
+  return blocks;
+}
+
+// Busy time on every mailbox Cleven uses (cwright@ and admin@ by default).
+async function busyBlocks(from: number, to: number) {
+  const s = settings();
+  const res = await graph(`/users/${encodeURIComponent(s.staffEmail)}/calendar/getSchedule`, {
+    method: "POST",
+    headers: { Prefer: 'outlook.timezone="UTC"' },
+    body: {
+      schedules: s.busyMailboxes,
+      startTime: { dateTime: utcNaive(from), timeZone: "UTC" },
+      endTime: { dateTime: utcNaive(to), timeZone: "UTC" },
+      availabilityViewInterval: 30,
+    },
+  });
+  if (!res.ok) throw new Error(`could not read Cleven's busy times (${res.status})`);
+  const busy: { start: number; end: number }[] = [];
+  for (const sched of res.data.value || []) {
+    // A mailbox we cannot read must not quietly count as free.
+    if (sched.error) throw new Error("one of Cleven's calendars could not be read");
+    for (const item of sched.scheduleItems || []) {
+      if (String(item.status || "").toLowerCase() === "free") continue;
+      const start = parseUtc(item.start);
+      const end = parseUtc(item.end);
+      if (start != null && end != null) busy.push({ start, end });
+    }
+  }
+  return busy;
+}
+
+export type Slot = { start: string };
+
+export async function openSlots(): Promise<Slot[]> {
+  const cfg = await setup();
+  const now = Date.now();
+  const from = now;
+  const to = now + WINDOW_DAYS * 86_400_000;
+  const [blocks, busy] = await Promise.all([openBlocks(cfg, from, to), busyBlocks(from, to)]);
+  const dur = cfg.durationMin * 60_000;
+  const pre = cfg.preMin * 60_000;
+  const post = cfg.postMin * 60_000;
+  const step = 30 * 60_000;
+  const earliest = now + LEAD_HOURS * 3_600_000;
+  const seen = new Set<number>();
+  for (const b of blocks) {
+    let at = Math.ceil((b.start + pre) / step) * step;
+    for (; at + dur + post <= b.end; at += step) {
+      if (at < earliest) continue;
+      const s = at - pre;
+      const e = at + dur + post;
+      if (busy.some((x) => x.start < e && x.end > s)) continue;
+      seen.add(at);
+    }
+  }
+  return [...seen].sort((a, b) => a - b).slice(0, 400).map((ms) => ({ start: new Date(ms).toISOString() }));
+}
+
+// Windows zone names for the customer's time zone in the Bookings email; unknown
+// zones are left out rather than guessed.
+const WINDOWS: Record<string, string> = {
+  "America/New_York": "Eastern Standard Time",
+  "America/Detroit": "Eastern Standard Time",
+  "America/Toronto": "Eastern Standard Time",
+  "America/Chicago": "Central Standard Time",
+  "America/Denver": "Mountain Standard Time",
+  "America/Phoenix": "US Mountain Standard Time",
+  "America/Los_Angeles": "Pacific Standard Time",
+  "America/Anchorage": "Alaskan Standard Time",
+  "Pacific/Honolulu": "Hawaiian Standard Time",
+  "Europe/London": "GMT Standard Time",
+  "Europe/Paris": "W. Europe Standard Time",
+  "Europe/Berlin": "W. Europe Standard Time",
+  "Asia/Kolkata": "India Standard Time",
+  UTC: "UTC",
+};
+
+export async function book(input: { startMs: number; name: string; email: string; notes: string; timeZone: string }) {
+  const cfg = await setup();
+  const base = `/solutions/bookingBusinesses/${encodeURIComponent(cfg.businessId)}`;
+
+  // One upcoming meeting per email address, so one person cannot fill the calendar.
+  const now = Date.now();
+  const upcoming = await graph(
+    `${base}/calendarView?start=${encodeURIComponent(new Date(now).toISOString())}&end=${encodeURIComponent(
+      new Date(now + WINDOW_DAYS * 86_400_000).toISOString(),
+    )}`,
+  );
+  if (upcoming.ok) {
+    const mine = (upcoming.data.value || []).some((a: { customers?: { emailAddress?: string }[] }) =>
+      (a.customers || []).some((c) => String(c.emailAddress || "").toLowerCase() === input.email.toLowerCase()),
+    );
+    if (mine) return { ok: false as const, reason: "already" as const };
+  }
+
+  // The time must still be open on every calendar right now.
+  const open = await openSlots();
+  if (!open.some((s) => Date.parse(s.start) === input.startMs)) return { ok: false as const, reason: "taken" as const };
+
+  const windows = WINDOWS[input.timeZone];
+  const res = await graph(`${base}/appointments`, {
+    method: "POST",
+    body: {
+      "@odata.type": "#microsoft.graph.bookingAppointment",
+      isLocationOnline: true,
+      optOutOfCustomerEmail: false,
+      smsNotificationsEnabled: false,
+      serviceId: cfg.serviceId,
+      staffMemberIds: [cfg.staffId],
+      startDateTime: { dateTime: utcNaive(input.startMs), timeZone: "UTC" },
+      endDateTime: { dateTime: utcNaive(input.startMs + cfg.durationMin * 60_000), timeZone: "UTC" },
+      ...(windows ? { customerTimeZone: windows } : {}),
+      customers: [
+        {
+          "@odata.type": "#microsoft.graph.bookingCustomerInformation",
+          name: input.name,
+          emailAddress: input.email,
+          notes: input.notes,
+          ...(windows ? { timeZone: windows } : {}),
+        },
+      ],
+    },
+  });
+  if (res.ok) return { ok: true as const, durationMin: cfg.durationMin };
+  if (res.status === 409) return { ok: false as const, reason: "taken" as const };
+  throw new Error(`the booking calendar would not take this time (${res.status})`);
+}
