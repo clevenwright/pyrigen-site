@@ -103,22 +103,54 @@ export default function Meet() {
     }
   }
 
-  return (
-    <main className="min-h-screen bg-[var(--bg-muted)] px-6 pb-24 pt-32">
-      <div className="mx-auto max-w-3xl">
-        <p className="text-sm uppercase tracking-[0.2em] text-black/40">Pyrigen</p>
-        <h1 className="mt-3 text-[clamp(2rem,5vw,3rem)] font-semibold leading-tight tracking-tight">Meeting with Cleven</h1>
-        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-black/55">
-          A 30-minute Teams call with Cleven Wright, Founder and CEO of Pyrigen. Pick a time that works for you. Times are shown in your time zone ({tz.replace(/_/g, " ")}).
-        </p>
+  const card = "rounded-3xl border border-white/10 bg-white/[0.04] p-6 shadow-[0_0_80px_rgba(59,130,246,0.12)] backdrop-blur-xl sm:p-8";
+  const glowBtn =
+    "rounded-full bg-gradient-to-r from-[#3b82f6] to-[#8b5cf6] px-7 py-3.5 font-medium text-white shadow-[0_0_30px_rgba(99,102,241,0.45)] transition hover:shadow-[0_0_45px_rgba(99,102,241,0.7)] disabled:opacity-50";
+  const field =
+    "rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3 text-base font-normal text-white placeholder-white/30 outline-none transition focus:border-[#6d8cff] focus:bg-white/[0.09]";
 
-        <div className="mt-10 rounded-2xl bg-white p-6 shadow-[0_8px_40px_rgba(0,0,0,0.05)] sm:p-8">
-          {stage === "loading" && <p className="text-black/55">Finding Cleven&apos;s open times...</p>}
+  return (
+    <main className="relative min-h-screen overflow-hidden bg-[#06070c] text-white">
+      <section id="top" className="relative">
+        <div
+          className="pointer-events-none absolute inset-0 bg-[url('/cleven_speaking.jpg')] bg-cover bg-[position:70%_30%] opacity-70 md:bg-right"
+          aria-hidden="true"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#06070c] via-[#06070c]/85 to-transparent" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[#06070c]" aria-hidden="true" />
+        <div className="pointer-events-none absolute -left-40 top-20 h-[28rem] w-[28rem] rounded-full bg-[#3b82f6]/20 blur-[120px]" aria-hidden="true" />
+        <div className="relative mx-auto max-w-6xl px-6 pb-16 pt-40 md:pb-24 md:pt-48">
+          <p className="text-xs font-medium uppercase tracking-[0.35em] text-[#8fb0ff]">Pyrigen &middot; Founder office hours</p>
+          <h1 className="mt-6 max-w-2xl text-[clamp(2.6rem,6.5vw,5rem)] font-semibold leading-[1.02] tracking-tight">
+            Let&apos;s build something{" "}
+            <span className="bg-gradient-to-r from-[#7aa2ff] via-[#a78bfa] to-[#f0abfc] bg-clip-text text-transparent">that matters.</span>
+          </h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/65">
+            30 minutes, one on one, with Cleven Wright, Founder and CEO of Pyrigen. On a Teams call, at a time that works for you.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-2">
+            {["Investing", "Partnerships", "Custom AI builds", "Our products"].map((t) => (
+              <span key={t} className="rounded-full border border-white/15 bg-white/[0.05] px-4 py-1.5 text-sm text-white/75 backdrop-blur">
+                {t}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="relative mx-auto max-w-6xl px-6 pb-28">
+        <div className={`${card} max-w-3xl`}>
+          {stage === "loading" && (
+            <div className="flex items-center gap-3 text-white/60">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-[#7aa2ff]" />
+              Finding Cleven&apos;s open times...
+            </div>
+          )}
 
           {stage === "error" && (
             <div>
-              <p className="text-black/70">{msg}</p>
-              <button onClick={() => load(true)} className="mt-6 rounded-full bg-[var(--accent)] px-6 py-3 font-medium text-white hover:opacity-90">
+              <p className="text-white/75">{msg}</p>
+              <button onClick={() => load(true)} className={`mt-6 ${glowBtn}`}>
                 Try again
               </button>
             </div>
@@ -126,8 +158,8 @@ export default function Meet() {
 
           {stage === "pick" && days.length === 0 && (
             <div>
-              <p className="text-black/70">Every time in the next three weeks is taken right now. New times open every day.</p>
-              <button onClick={() => load(true)} className="mt-6 rounded-full bg-[var(--accent)] px-6 py-3 font-medium text-white hover:opacity-90">
+              <p className="text-white/75">Every time in the next three weeks is taken right now. New times open every day.</p>
+              <button onClick={() => load(true)} className={`mt-6 ${glowBtn}`}>
                 Check again
               </button>
             </div>
@@ -135,13 +167,20 @@ export default function Meet() {
 
           {stage === "pick" && days.length > 0 && (
             <div>
-              <h2 className="text-xl font-semibold">Pick a day</h2>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h2 className="whitespace-nowrap text-xl font-semibold">Pick a day</h2>
+                <p className="text-xs text-white/40">Your time zone: {tz.replace(/_/g, " ")}</p>
+              </div>
               <div className="mt-4 flex gap-2 overflow-x-auto pb-2">
                 {days.map(([k, list]) => (
                   <button
                     key={k}
                     onClick={() => setDay(k)}
-                    className={`shrink-0 rounded-xl border px-4 py-3 text-left text-sm ${k === day ? "border-[var(--accent)] bg-[var(--accent)] text-white" : "border-black/10 hover:border-black/30"}`}
+                    className={`shrink-0 rounded-2xl border px-4 py-3 text-left text-sm transition ${
+                      k === day
+                        ? "border-transparent bg-gradient-to-br from-[#3b82f6] to-[#8b5cf6] text-white shadow-[0_0_24px_rgba(99,102,241,0.45)]"
+                        : "border-white/10 bg-white/[0.03] text-white/75 hover:border-white/30"
+                    }`}
                   >
                     {dayLabel(list[0].start)}
                   </button>
@@ -157,40 +196,40 @@ export default function Meet() {
                       setMsg("");
                       setStage("form");
                     }}
-                    className="rounded-xl border border-black/10 px-3 py-3 text-sm hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                    className="rounded-2xl border border-white/10 bg-white/[0.03] px-3 py-3 text-sm text-white/85 transition hover:border-[#7aa2ff] hover:bg-[#3b82f6]/10 hover:text-white"
                   >
                     {timeLabel(s.start)}
                   </button>
                 ))}
               </div>
-              {msg && <p className="mt-6 text-black/70">{msg}</p>}
+              {msg && <p className="mt-6 text-white/75">{msg}</p>}
             </div>
           )}
 
           {(stage === "form" || stage === "sending") && pick && (
             <form onSubmit={submit}>
-              <p className="text-black/55">Your meeting</p>
-              <p className="mt-1 text-xl font-semibold">{fullLabel(pick)}</p>
-              <button type="button" onClick={() => setStage("pick")} className="mt-2 text-sm text-[var(--accent)] hover:underline">
+              <p className="text-xs uppercase tracking-[0.25em] text-[#8fb0ff]">Your meeting</p>
+              <p className="mt-2 text-2xl font-semibold">{fullLabel(pick)}</p>
+              <button type="button" onClick={() => setStage("pick")} className="mt-2 text-sm text-[#8fb0ff] hover:underline">
                 Pick a different time
               </button>
-              <div className="mt-8 grid gap-4">
-                <label className="grid gap-1 text-sm font-medium text-black/70">
+              <div className="mt-8 grid gap-4 sm:grid-cols-2">
+                <label className="grid gap-1.5 text-sm text-white/60">
                   Your name
-                  <input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="rounded-xl border border-black/15 px-4 py-3 text-base font-normal" />
+                  <input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className={field} />
                 </label>
-                <label className="grid gap-1 text-sm font-medium text-black/70">
+                <label className="grid gap-1.5 text-sm text-white/60">
                   Your email
-                  <input required type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="rounded-xl border border-black/15 px-4 py-3 text-base font-normal" />
+                  <input required type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className={field} />
                 </label>
-                <label className="grid gap-1 text-sm font-medium text-black/70">
+                <label className="grid gap-1.5 text-sm text-white/60 sm:col-span-2">
                   What would you like to talk about? (optional)
-                  <textarea rows={4} value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} className="rounded-xl border border-black/15 px-4 py-3 text-base font-normal" />
+                  <textarea rows={4} value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} className={field} />
                 </label>
                 <input tabIndex={-1} autoComplete="off" aria-hidden="true" value={form.website} onChange={(e) => setForm({ ...form, website: e.target.value })} className="hidden" name="website" />
               </div>
-              {msg && <p className="mt-6 text-black/70">{msg}</p>}
-              <button disabled={stage === "sending"} className="mt-8 rounded-full bg-[var(--accent)] px-6 py-3 font-medium text-white hover:opacity-90 disabled:opacity-50">
+              {msg && <p className="mt-6 text-white/75">{msg}</p>}
+              <button disabled={stage === "sending"} className={`mt-8 ${glowBtn}`}>
                 {stage === "sending" ? "Booking..." : "Book this time"}
               </button>
             </form>
@@ -198,16 +237,17 @@ export default function Meet() {
 
           {stage === "done" && (
             <div>
-              <h2 className="text-2xl font-semibold">You are booked.</h2>
-              <p className="mt-3 text-lg text-black/70">{fullLabel(pick)}</p>
-              <p className="mt-4 leading-relaxed text-black/55">
+              <p className="text-xs uppercase tracking-[0.25em] text-[#8fb0ff]">Booked</p>
+              <h2 className="mt-2 text-3xl font-semibold">You&apos;re on Cleven&apos;s calendar.</h2>
+              <p className="mt-3 text-lg text-white/80">{fullLabel(pick)}</p>
+              <p className="mt-4 leading-relaxed text-white/55">
                 A confirmation email with the Teams link is on its way to {form.email}. Cleven looks forward to talking with you.
               </p>
             </div>
           )}
         </div>
-        <p className="mt-8 text-sm text-black/40">Pyrigen. People first. Always.</p>
-      </div>
+        <p className="mt-10 text-sm tracking-wide text-white/35">Pyrigen. People first. Always.</p>
+      </section>
     </main>
   );
 }
