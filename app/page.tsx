@@ -151,7 +151,31 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="coming-soon" className="scroll-mt-24 px-6 py-40 text-center">
+      <section id="revthunder" className="scroll-mt-24 px-6 py-40 text-center">
+        <div className="mx-auto max-w-3xl">
+          <Reveal>
+            <Image src="/logos/revthunder.svg" alt="RevThunder" width={64} height={64} unoptimized className="mb-6 h-20 w-auto mx-auto sm:h-24" />
+            <p className="text-sm uppercase tracking-[0.2em] text-black/40">Venture 05</p>
+            <p className="mt-4 inline-block rounded-full bg-[#e7f6ee] px-3 py-1 text-xs font-medium uppercase tracking-[0.15em] text-[#0b7a4f]">Live today, by invitation</p>
+            <h3 className="mt-4 text-4xl font-semibold tracking-tight">Rev<span className="text-[#0e9fb8]">Thunder</span></h3>
+            <div className="mx-auto mt-3 h-[3px] w-16 rounded-full bg-[#22D3EE]" />
+            <p className="mt-6 text-xl leading-relaxed text-black/70">
+              Every revenue stream, one place to grow it.
+            </p>
+            <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-black/55">
+              RevThunder is the revenue platform for approved sales partners, affiliates and agencies. It finds companies that fit, tells each seller who to reach today and what to say, and tracks every deal and every commission.
+            </p>
+            <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-black/55">
+              It is open by invitation: every seller is approved before they join.
+            </p>
+            <a href="https://revthunder.com" className="mt-8 inline-block text-[var(--accent)] hover:underline">
+              Visit revthunder.com
+            </a>
+          </Reveal>
+        </div>
+      </section>
+
+      <section id="coming-soon" className="scroll-mt-24 bg-[var(--bg-muted)] px-6 py-40 text-center">
         <div className="mx-auto max-w-6xl">
           <Reveal>
             <h2 className="text-[clamp(1.75rem,4vw,3rem)] font-semibold leading-tight tracking-tight">
@@ -177,16 +201,6 @@ export default function Home() {
                 <p className="mt-2 font-semibold text-black/70">On-brand content, planned and made for you.</p>
                 <p className="mt-4 flex-1 leading-relaxed text-black/55">TrendCast360 plans, writes and makes posts and short videos in your brand voice, backed by real research on who each piece is for. It checks every piece against your brand, and nothing posts until you approve it.</p>
                 <a href="https://trendcast360.com" className="mt-6 inline-block text-[var(--accent)] hover:underline">Visit trendcast360.com</a>
-              </div>
-            </Reveal>
-            <Reveal>
-              <div className="flex h-full flex-col rounded-2xl bg-white p-8 text-left shadow-[0_8px_40px_rgba(0,0,0,0.05)]">
-                <Image src="/logos/revthunder.svg" alt="RevThunder" width={64} height={64} unoptimized className="h-12 w-auto self-start" />
-                <p className="mt-6 self-start rounded-full bg-black/5 px-3 py-1 text-xs font-medium uppercase tracking-[0.15em] text-black/50">Coming soon</p>
-                <h3 className="mt-4 text-xl font-semibold">RevThunder</h3>
-                <p className="mt-2 font-semibold text-black/70">Every revenue stream, one place to grow it.</p>
-                <p className="mt-4 flex-1 leading-relaxed text-black/55">RevThunder brings partners, sellers, pipeline and commissions into one place. It finds companies that fit, tells you who to reach today and what to say, and tracks every deal and every payout.</p>
-                <a href="https://revthunder.com" className="mt-6 inline-block text-[var(--accent)] hover:underline">Visit revthunder.com</a>
               </div>
             </Reveal>
             <Reveal>
