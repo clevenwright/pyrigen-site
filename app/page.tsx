@@ -283,7 +283,7 @@ export default function Home() {
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-black/55">
               We design and build AI tools and apps for your business.
             </p>
-            <a href="https://quote-app-75v3.onrender.com/plan" className="mt-8 inline-block rounded-full bg-[var(--accent)] px-6 py-3 font-medium text-white hover:opacity-90">
+            <a href="/plan" className="mt-8 inline-block rounded-full bg-[var(--accent)] px-6 py-3 font-medium text-white hover:opacity-90">
               Plan your project
             </a>
           </Reveal>
@@ -368,7 +368,7 @@ export default function Home() {
             <p className="mx-auto mt-16 max-w-2xl text-lg leading-relaxed text-black/70">
               Your quote is the final word on what you get, when, and what it costs.
             </p>
-            <a href="https://quote-app-75v3.onrender.com/plan" className="mt-8 inline-block rounded-full bg-[var(--accent)] px-6 py-3 font-medium text-white hover:opacity-90">
+            <a href="/plan" className="mt-8 inline-block rounded-full bg-[var(--accent)] px-6 py-3 font-medium text-white hover:opacity-90">
               Plan your project
             </a>
             <p className="mt-4 text-sm text-black/55">
@@ -423,7 +423,8 @@ export default function Home() {
               <div>
                 <h3 className="text-xl font-semibold">How can I contact Pyrigen?</h3>
                 <p className="mt-4 leading-relaxed text-black/55">
-                  Email hello@pyrigen.com.
+                  Book a 30-minute meeting with Cleven at{" "}
+                  <a href="/meet" className="text-[var(--accent)] hover:underline">pyrigen.com/meet</a>, or email hello@pyrigen.com.
                 </p>
               </div>
             </Reveal>
@@ -436,7 +437,11 @@ export default function Home() {
           <h2 className="text-[clamp(1.6rem,3.5vw,2.5rem)] font-semibold tracking-tight">
             Get in touch
           </h2>
+          <a href="/meet" className="mt-8 inline-block rounded-full bg-[var(--accent)] px-6 py-3 font-medium text-white hover:opacity-90">
+            Book a 30-minute meeting
+          </a>
           <p className="mt-6 text-lg text-black/55">
+            Or email{" "}
             <a href="mailto:hello@pyrigen.com" className="text-[var(--accent)] hover:underline">
               hello@pyrigen.com
             </a>
