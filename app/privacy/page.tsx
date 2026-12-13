@@ -8,7 +8,7 @@ export default function Privacy() {
   return (
     <main className="mx-auto max-w-3xl px-6 pt-32 pb-24">
       <h1 className="text-4xl font-semibold tracking-tight">Privacy Policy</h1>
-      <p className="mt-3 text-sm text-black/40">Last Updated: December 5, 2026</p>
+      <p className="mt-3 text-sm text-black/40">Last Updated: December 13, 2026</p>
 
       <div className="mt-8 rounded-2xl bg-[var(--bg-muted)] p-6 text-black/70">
         <p>
@@ -38,7 +38,7 @@ export default function Privacy() {
 
       <h2 className="mt-12 text-xl font-semibold tracking-tight">SMS and text messaging</h2>
       <p className="mt-4 text-black/60">
-        When you schedule an appointment with Pyrigen, including through our AI phone assistant, and you provide your mobile number, we may send you SMS text messages for appointment confirmations and reminders. We collect your mobile number and your consent for this purpose only.
+        When you schedule an appointment with Pyrigen, including through our AI phone assistant, and you provide your mobile number, we may send you SMS text messages for appointment confirmations, reminders and follow-ups about meetings, including texts from Wisebearing, our AI assistant. We collect your mobile number and your consent for this purpose only.
       </p>
       <p className="mt-4 text-black/60">
         We use Twilio as our SMS service provider to deliver these messages. No mobile information is shared with third parties or affiliates for marketing or promotional purposes. Text messaging originator opt in data and consent are not shared with any third parties.
