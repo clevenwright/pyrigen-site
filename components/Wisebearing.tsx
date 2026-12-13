@@ -2,6 +2,7 @@ import Reveal from "@/components/Reveal";
 
 // Wisebearing section. Wording passed by Legal (END-LEG-GTM-0849) and Security (END-SEC-GTM-0847),
 // facts checked by Personal Attendant (END-PA-GTM-0849, server 53cc402, build 33).
+// Card 6 uses Security's fallback line (END-SEC-GTM-0857) until a retried vendor delete is confirmed.
 // The phone mockup uses made-up names and tiles only: no real lanes, people, figures or vendor logos,
 // and a plain face outline, never Apple's Face ID glyph.
 
@@ -96,7 +97,7 @@ const FEATURES: { icon: IconName; title: string; body: string }[] = [
   {
     icon: "lock",
     title: "Private by design",
-    body: "Wisebearing does not keep voice recordings. It turns each one into words, then deletes the recording right after.",
+    body: "Wisebearing does not keep voice recordings. Each one is turned into words, then sent for deletion.",
   },
 ];
 
