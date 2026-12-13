@@ -44,6 +44,9 @@ export default function Privacy() {
         We use Twilio as our SMS service provider to deliver these messages. No mobile information is shared with third parties or affiliates for marketing or promotional purposes. Text messaging originator opt in data and consent are not shared with any third parties.
       </p>
       <p className="mt-4 text-black/60">
+        We do not sell or share mobile phone numbers or text message consent with anyone for their marketing.
+      </p>
+      <p className="mt-4 text-black/60">
         Message frequency varies with your appointment activity. Message and data rates may apply. You can opt out at any time by replying STOP, and reply HELP for help. See our Terms and Conditions at{" "}
         <a href="https://www.pyrigen.com/terms" className="text-[var(--accent)] hover:underline">
           https://www.pyrigen.com/terms
