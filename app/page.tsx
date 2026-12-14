@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Hero from "@/components/Hero";
 import Reveal from "@/components/Reveal";
+import Wisebearing from "@/components/Wisebearing";
 import { VoiceReasonMark } from "@/components/VoiceReasonMark";
 import { NameCalled360Mark } from "@/components/NameCalled360Mark";
 
@@ -237,6 +238,8 @@ export default function Home() {
         </div>
       </section>
 
+      <Wisebearing />
+
       <section className="mx-auto max-w-5xl px-6 py-40 text-center">
         <Reveal>
           <h2 className="text-[clamp(1.75rem,4vw,3rem)] font-semibold leading-tight tracking-tight">
@@ -460,6 +463,7 @@ export default function Home() {
           </p>
           <p className="mt-2">Founder &amp; CEO:{" "}<a href="https://clevenwright.com" className="hover:text-black/70">Cleven Wright</a></p>
           <p className="mt-2">© 2026 Pyrigen Incorporated. All rights reserved.</p>
+          <p className="mt-2">Face ID is a trademark of Apple Inc.</p>
         </div>
         <p className="mt-4">
           <a href="/privacy" className="hover:text-black/70">Privacy Policy</a>
