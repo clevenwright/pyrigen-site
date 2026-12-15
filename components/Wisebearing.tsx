@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Reveal from "@/components/Reveal";
 
 // Wisebearing section. Wording passed by Legal (END-LEG-GTM-0849) and Security (END-SEC-GTM-0847),
@@ -176,6 +177,14 @@ export default function Wisebearing() {
         <div className="grid items-center gap-16 lg:grid-cols-2">
           <Reveal>
             <div className="text-center lg:text-left">
+              <Image
+                src="/logos/wisebearing.svg"
+                alt="Wisebearing logo"
+                width={100}
+                height={100}
+                unoptimized
+                className="mx-auto mb-6 h-20 w-auto sm:h-24 lg:mx-0"
+              />
               <p className="text-sm uppercase tracking-[0.2em] text-white/40">Built in-house</p>
               <p
                 className="mt-4 inline-block rounded-full px-3 py-1 text-xs font-medium uppercase tracking-[0.15em]"
