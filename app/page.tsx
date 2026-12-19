@@ -200,7 +200,7 @@ export default function Home() {
                 <p className="mt-6 self-start rounded-full bg-black/5 px-3 py-1 text-xs font-medium uppercase tracking-[0.15em] text-black/50">Coming soon</p>
                 <h3 className="mt-4 text-xl font-semibold">GOAT Presentations</h3>
                 <p className="mt-2 font-semibold text-black/70">Training that teaches the whole room.</p>
-                <p className="mt-4 flex-1 leading-relaxed text-black/55">An AI teacher leads your group through a beautiful, film-style class. People ask out loud or in chat, as a group or one on one, and the teacher answers, keeps the class moving, and gets better with every question.</p>
+                <p className="mt-4 flex-1 leading-relaxed text-black/55">A training and learning experience far beyond slides. An AI teacher leads your group through a beautiful, film-style class set in rich 3D scenes, with the lesson built into every one. People ask out loud or in chat, as a group or one on one, and the teacher answers, keeps the class moving, and gets better with every question.</p>
                 <a href="https://goatpresentations.com" className="mt-6 inline-block text-[var(--accent)] hover:underline">Visit goatpresentations.com</a>
               </div>
             </Reveal>
