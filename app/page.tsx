@@ -196,6 +196,15 @@ export default function Home() {
             </Reveal>
             <Reveal>
               <div className="flex h-full flex-col rounded-2xl bg-white p-8 text-left shadow-[0_8px_40px_rgba(0,0,0,0.05)]">
+                <Image src="/logos/goat-presentations.svg" alt="GOAT Presentations" width={120} height={120} unoptimized className="h-12 w-auto self-start" />
+                <p className="mt-6 self-start rounded-full bg-black/5 px-3 py-1 text-xs font-medium uppercase tracking-[0.15em] text-black/50">Coming soon</p>
+                <h3 className="mt-4 text-xl font-semibold">GOAT Presentations</h3>
+                <p className="mt-2 font-semibold text-black/70">Training that teaches the whole room.</p>
+                <p className="mt-4 flex-1 leading-relaxed text-black/55">An AI teacher leads your group through a beautiful, film-style class. People ask out loud or in chat, as a group or one on one, and the teacher answers, keeps the class moving, and gets better with every question.</p>
+              </div>
+            </Reveal>
+            <Reveal>
+              <div className="flex h-full flex-col rounded-2xl bg-white p-8 text-left shadow-[0_8px_40px_rgba(0,0,0,0.05)]">
                 <Image src="/logos/trendcast360.svg" alt="TrendCast360" width={512} height={512} unoptimized className="h-12 w-auto self-start" />
                 <p className="mt-6 self-start rounded-full bg-black/5 px-3 py-1 text-xs font-medium uppercase tracking-[0.15em] text-black/50">Coming soon</p>
                 <h3 className="mt-4 text-xl font-semibold">TrendCast360</h3>
