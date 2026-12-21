@@ -294,7 +294,8 @@ export default function Home() {
               Custom AI tools and apps
             </h2>
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-black/55">
-              We design and build AI tools and apps for your business.
+              We design and build AI tools and apps for your business. It is part of{" "}
+              <a href="/ai-studio" className="text-[var(--accent)] hover:underline">Pyrigen AI Studio</a>, with AI training and guidance for founders.
             </p>
             <a href="/plan" className="mt-8 inline-block rounded-full bg-[var(--accent)] px-6 py-3 font-medium text-white hover:opacity-90">
               Plan your project
@@ -454,7 +455,11 @@ export default function Home() {
             Book a 30-minute meeting
           </a>
           <p className="mt-6 text-lg text-black/55">
-            Or email{" "}
+            Or call{" "}
+            <a href="tel:+14694096061" className="text-[var(--accent)] hover:underline">
+              (469) 409-6061
+            </a>
+            {" "}or email{" "}
             <a href="mailto:hello@pyrigen.com" className="text-[var(--accent)] hover:underline">
               hello@pyrigen.com
             </a>
