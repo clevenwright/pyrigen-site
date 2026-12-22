@@ -49,7 +49,7 @@ export default function AIStudio() {
   return (
     <main>
       {/* Hero: id="top" lets the menu sit clear over the dark hero, as on the home page. */}
-      <section id="top" className="relative flex min-h-[92svh] items-end overflow-hidden bg-black px-6 pb-24 pt-40 text-white">
+      <section id="top" className="relative overflow-hidden bg-black px-6 pb-28 pt-36 text-white md:pt-44">
         <EmberField className="absolute inset-0 h-full w-full" />
         <div className="relative mx-auto w-full max-w-6xl">
           <Reveal>
