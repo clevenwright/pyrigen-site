@@ -1,4 +1,8 @@
+import Image from "next/image";
 import Reveal from "@/components/Reveal";
+import EmberField from "@/components/EmberField";
+import { VoiceReasonMark } from "@/components/VoiceReasonMark";
+import { NameCalled360Mark } from "@/components/NameCalled360Mark";
 
 // Pyrigen AI Studio: Pyrigen's services page. Cleven 21 Dec 2026 07:34 CT: name "Pyrigen AI Studio",
 // "just a page on pyrigen.com". 20 Dec 12:15 CT: GOAT classes custom-built only; first call free, paid time after.
@@ -8,8 +12,6 @@ export const metadata = {
   description:
     "Pyrigen AI Studio builds custom AI apps and AI-led training classes, and guides founders who want to build their own. Your first call is free.",
 };
-
-const card = "h-full rounded-2xl bg-white p-8 text-left shadow-[0_8px_40px_rgba(0,0,0,0.05)]";
 
 const offers = [
   {
@@ -46,114 +48,137 @@ const steps = [
 export default function AIStudio() {
   return (
     <main>
-      <section className="px-6 pt-40 pb-24 text-center">
-        <Reveal>
-          <p className="text-sm font-medium uppercase tracking-[0.2em] text-black/40">Pyrigen AI Studio</p>
-          <h1 className="mx-auto mt-6 max-w-3xl text-[clamp(2.25rem,5vw,3.75rem)] font-semibold leading-tight tracking-tight">
-            AI built for you, or with you.
-          </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-black/55">
-            Most training still runs on slides, and most AI is used to make the same slides faster. Pyrigen AI Studio builds what comes next: AI apps, AI-led training, and guidance for founders, from the team that builds and runs its own AI products.
-          </p>
-          <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <a href="/meet" className="inline-block rounded-full bg-[var(--accent)] px-6 py-3 font-medium text-white hover:opacity-90">
-              Book a free first call
-            </a>
-            <a href="/plan" className="inline-block rounded-full border border-black/15 px-6 py-3 font-medium text-black/80 hover:bg-black/5">
-              Plan your project
-            </a>
-          </div>
-        </Reveal>
-      </section>
-
-      <section className="bg-[var(--bg-muted)] px-6 py-32">
-        <div className="mx-auto max-w-5xl">
+      {/* Hero: id="top" lets the menu sit clear over the dark hero, as on the home page. */}
+      <section id="top" className="relative flex min-h-[92svh] items-end overflow-hidden bg-black px-6 pb-24 pt-40 text-white">
+        <EmberField className="absolute inset-0 h-full w-full" />
+        <div className="relative mx-auto w-full max-w-6xl">
           <Reveal>
-            <h2 className="text-center text-[clamp(1.75rem,4vw,3rem)] font-semibold leading-tight tracking-tight">What we do</h2>
-          </Reveal>
-          <div className="mt-16 grid gap-8 md:grid-cols-2">
-            {offers.map((o) => (
-              <Reveal key={o.title}>
-                <div className={card}>
-                  <h3 className="text-xl font-semibold">{o.title}</h3>
-                  <p className="mt-4 leading-relaxed text-black/55">{o.body}</p>
-                  <p className="mt-4 font-medium text-black/75">{o.note}</p>
-                  {o.link && (
-                    <a href={o.link.href} className="mt-4 inline-block text-[var(--accent)] hover:underline">
-                      {o.link.label}
-                    </a>
-                  )}
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="px-6 py-32">
-        <div className="mx-auto max-w-5xl">
-          <Reveal>
-            <h2 className="text-center text-[clamp(1.75rem,4vw,3rem)] font-semibold leading-tight tracking-tight">How it works</h2>
-          </Reveal>
-          <ol className="mt-16 grid gap-8 md:grid-cols-4">
-            {steps.map((s) => (
-              <Reveal key={s.n}>
-                <li className={card}>
-                  <p className="text-sm font-semibold text-[var(--accent)]">Step {s.n}</p>
-                  <h3 className="mt-2 text-lg font-semibold">{s.title}</h3>
-                  <p className="mt-3 leading-relaxed text-black/55">{s.body}</p>
-                </li>
-              </Reveal>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="bg-[var(--bg-muted)] px-6 py-32">
-        <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-2">
-          <Reveal>
-            <div className={card}>
-              <h3 className="text-xl font-semibold">Smart spend, shown up front</h3>
-              <p className="mt-4 leading-relaxed text-black/55">
-                We plan every project around what it costs to build and run, and what it should return, and we show you the numbers before you spend. We start small, with one workflow and one measure, and grow from there.
-              </p>
-            </div>
-          </Reveal>
-          <Reveal>
-            <div className={card}>
-              <h3 className="text-xl font-semibold">Proof you can see live</h3>
-              <p className="mt-4 leading-relaxed text-black/55">
-                We build and run our own AI products, so we show them working in front of you, not in a recording.
-              </p>
-              <a href="/" className="mt-4 inline-block text-[var(--accent)] hover:underline">
-                See Pyrigen&apos;s products
+            <p className="text-lg font-medium text-white/60">Pyrigen AI Studio</p>
+            <h1 className="mt-6 max-w-5xl text-[clamp(3rem,9vw,7.5rem)] font-semibold leading-[0.95] tracking-[-0.035em]">
+              AI built for you, or with you.
+            </h1>
+            <p className="mt-10 max-w-2xl text-xl leading-relaxed text-white/70">
+              Most training still runs on slides, and most AI is used to make the same slides faster. Pyrigen AI Studio builds what comes next: AI apps, AI-led training, and guidance for founders, from the team that builds and runs its own AI products.
+            </p>
+            <div className="mt-12 flex flex-wrap gap-4">
+              <a href="/meet" className="inline-block rounded-full bg-white px-7 py-3.5 font-medium text-black transition-colors hover:bg-white/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                Book a free first call
+              </a>
+              <a href="/plan" className="inline-block rounded-full border border-white/30 px-7 py-3.5 font-medium text-white transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                Plan your project
               </a>
             </div>
           </Reveal>
         </div>
       </section>
 
-      <section className="px-6 py-32 text-center">
-        <Reveal>
-          <h2 className="text-[clamp(1.6rem,3.5vw,2.5rem)] font-semibold tracking-tight">Start with a free call</h2>
-          <a href="/meet" className="mt-8 inline-block rounded-full bg-[var(--accent)] px-6 py-3 font-medium text-white hover:opacity-90">
-            Book a free first call
-          </a>
-          <p className="mt-6 text-lg text-black/55">
-            Or call{" "}
-            <a href="tel:+14694096061" className="text-[var(--accent)] hover:underline">(469) 409-6061</a>
-            {" "}or email{" "}
-            <a href="mailto:hello@pyrigen.com" className="text-[var(--accent)] hover:underline">hello@pyrigen.com</a>
-          </p>
-        </Reveal>
+      {/* Proof: products Pyrigen built and runs today. */}
+      <section className="border-b border-black/5 px-6 py-14">
+        <div className="mx-auto max-w-6xl">
+          <p className="text-black/55">Built and running at Pyrigen today</p>
+          <ul className="mt-6 flex flex-wrap items-center justify-between gap-x-10 gap-y-6">
+            <li className="flex items-center gap-3"><VoiceReasonMark className="h-9 w-auto" /><span className="font-semibold">VoiceReason.AI</span></li>
+            <li className="flex items-center gap-3"><NameCalled360Mark className="h-9 w-auto" /><span className="font-semibold">NameCalled360</span></li>
+            <li className="flex items-center gap-3"><Image src="/soulanthem_sprout.png" alt="" width={36} height={36} className="h-9 w-auto" /><span className="font-semibold">SoulAnthem</span></li>
+            <li className="flex items-center gap-3"><Image src="/logos/loudporch.svg" alt="" width={36} height={36} unoptimized className="h-9 w-auto" /><span className="font-semibold">LoudPorch</span></li>
+            <li className="flex items-center gap-3"><Image src="/logos/revthunder.svg" alt="" width={36} height={36} unoptimized className="h-9 w-auto" /><span className="font-semibold">RevThunder</span></li>
+          </ul>
+        </div>
+      </section>
+
+      {/* Offers: an editorial list, one row per offer. */}
+      <section className="px-6 py-32">
+        <div className="mx-auto max-w-6xl">
+          <Reveal>
+            <h2 className="text-[clamp(2.25rem,5vw,4rem)] font-semibold leading-none tracking-[-0.03em]">What we do</h2>
+          </Reveal>
+          <div className="mt-16">
+            {offers.map((o) => (
+              <Reveal key={o.title}>
+                <article className="grid gap-6 border-t border-black/10 py-12 md:grid-cols-[1fr_1.3fr] md:gap-16">
+                  <h3 className="text-[clamp(1.6rem,3vw,2.5rem)] font-semibold leading-tight tracking-[-0.02em]">{o.title}</h3>
+                  <div>
+                    <p className="max-w-xl text-lg leading-relaxed text-black/60">{o.body}</p>
+                    <p className="mt-5 font-medium text-black/85">{o.note}</p>
+                    {o.link && (
+                      <a href={o.link.href} className="mt-4 inline-block font-medium text-[var(--accent)] underline-offset-4 hover:underline">
+                        {o.link.label}
+                      </a>
+                    )}
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How it works: a real sequence, so the steps are numbered and joined by a line. */}
+      <section className="bg-[var(--bg-muted)] px-6 py-32">
+        <div className="mx-auto max-w-6xl">
+          <Reveal>
+            <h2 className="text-[clamp(2.25rem,5vw,4rem)] font-semibold leading-none tracking-[-0.03em]">How it works</h2>
+          </Reveal>
+          <ol className="relative mt-20 grid gap-12 md:grid-cols-4 md:gap-10">
+            <span aria-hidden="true" className="absolute left-0 right-0 top-[2.1rem] hidden h-px bg-black/15 md:block" />
+            {steps.map((s) => (
+              <li key={s.n} className="relative">
+                <span className="relative inline-flex h-[4.25rem] w-[4.25rem] items-center justify-center rounded-full bg-black text-2xl font-semibold text-white">
+                  {s.n}
+                </span>
+                <h3 className="mt-8 text-xl font-semibold">{s.title}</h3>
+                <p className="mt-3 leading-relaxed text-black/60">{s.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Two promises, set large. */}
+      <section className="px-6 py-32">
+        <div className="mx-auto grid max-w-6xl gap-20 md:grid-cols-2">
+          <Reveal>
+            <h3 className="text-[clamp(1.75rem,3.2vw,2.75rem)] font-semibold leading-tight tracking-[-0.02em]">Smart spend, shown up front</h3>
+            <p className="mt-6 text-lg leading-relaxed text-black/60">
+              We plan every project around what it costs to build and run, and what it should return, and we show you the numbers before you spend. We start small, with one workflow and one measure, and grow from there.
+            </p>
+          </Reveal>
+          <Reveal>
+            <h3 className="text-[clamp(1.75rem,3.2vw,2.75rem)] font-semibold leading-tight tracking-[-0.02em]">Proof you can see live</h3>
+            <p className="mt-6 text-lg leading-relaxed text-black/60">
+              We build and run our own AI products, so we show them working in front of you, not in a recording.
+            </p>
+            <a href="/" className="mt-6 inline-block font-medium text-[var(--accent)] underline-offset-4 hover:underline">
+              See Pyrigen&apos;s products
+            </a>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Closing call, dark to bookend the hero. */}
+      <section className="bg-black px-6 py-32 text-white">
+        <div className="mx-auto max-w-6xl">
+          <Reveal>
+            <h2 className="text-[clamp(2.5rem,7vw,6rem)] font-semibold leading-[0.95] tracking-[-0.035em]">Start with a free call</h2>
+            <div className="mt-12 flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+              <a href="/meet" className="inline-block self-start rounded-full bg-white px-7 py-3.5 font-medium text-black transition-colors hover:bg-white/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                Book a free first call
+              </a>
+              <p className="text-lg text-white/70">
+                Or call{" "}
+                <a href="tel:+14694096061" className="text-white underline-offset-4 hover:underline">(469) 409-6061</a>
+                {" "}or email{" "}
+                <a href="mailto:hello@pyrigen.com" className="text-white underline-offset-4 hover:underline">hello@pyrigen.com</a>
+              </p>
+            </div>
+          </Reveal>
+        </div>
       </section>
 
       <footer className="px-6 py-12 text-center text-sm text-black/40">
-        <div className="border-t border-black/10 pt-8">
-          <p className="font-medium text-black/55">Pyrigen Incorporated</p>
-          <p>Dallas, Texas, USA</p>
-          <p className="mt-2">© 2026 Pyrigen Incorporated. All rights reserved.</p>
-        </div>
+        <p className="font-medium text-black/55">Pyrigen Incorporated</p>
+        <p>Dallas, Texas, USA</p>
+        <p className="mt-2">© 2026 Pyrigen Incorporated. All rights reserved.</p>
         <p className="mt-4">
           <a href="/" className="hover:text-black/70">Home</a>
           <span className="mx-2">·</span>
