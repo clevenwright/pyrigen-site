@@ -2,13 +2,14 @@
 import { useEffect, useState } from "react";
 import { PyrigenMark } from "./PyrigenLogo";
 
-const links = [
+const links: { id: string; label: string; href?: string }[] = [
   { id: "voicereason", label: "VoiceReason.AI" },
   { id: "namecalled360", label: "NameCalled360" },
   { id: "soulanthem", label: "SoulAnthem" },
   { id: "loudporch", label: "LoudPorch" },
   { id: "revthunder", label: "RevThunder" },
   { id: "coming-soon", label: "Coming soon" },
+  { id: "ai-studio", label: "AI Studio", href: "/ai-studio" },
   { id: "pricing", label: "Pricing" },
   { id: "contact", label: "Contact" },
 ];
@@ -60,7 +61,7 @@ export default function Nav() {
             const base = scrolled ? "text-black/55 hover:text-black" : "text-white/70 hover:text-white";
             return (
               <li key={l.id} className={l.id === "contact" ? "" : "hidden md:block"}>
-                <a href={`#${l.id}`} className={`transition-colors ${isActive ? "text-[var(--accent)]" : base}`}>{l.label}</a>
+                <a href={l.href ?? `/#${l.id}`} className={`transition-colors ${isActive ? "text-[var(--accent)]" : base}`}>{l.label}</a>
               </li>
             );
           })}

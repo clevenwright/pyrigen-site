@@ -17,10 +17,15 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
 
     const handleClick = (e: MouseEvent) => {
       const el = e.target as HTMLElement;
-      const link = el.closest('a[href^="#"]') as HTMLAnchorElement | null;
+      const link = el.closest('a[href^="#"], a[href^="/#"]') as HTMLAnchorElement | null;
       if (!link) return;
-      const href = link.getAttribute("href");
-      if (!href || href === "#") return;
+      let href = link.getAttribute("href");
+      // "/#section" links (menu) scroll in place on the home page and load the home page elsewhere.
+      if (href && href.startsWith("/#")) {
+        if (window.location.pathname !== "/") return;
+        href = href.slice(1);
+      }
+      if (!href || href === "#" || !document.querySelector(href)) return;
       e.preventDefault();
       lenis.scrollTo(href, { offset: -80 });
     };
