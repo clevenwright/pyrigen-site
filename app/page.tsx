@@ -308,7 +308,7 @@ export default function Home() {
             <Reveal>
               <div className="h-full rounded-2xl bg-white p-8 text-left shadow-[0_8px_40px_rgba(0,0,0,0.05)]">
                 <h4 className="text-xl font-semibold">Starter build</h4>
-                <p className="mt-3 text-2xl font-semibold tracking-tight">$7,500</p>
+                <p className="mt-3 text-2xl font-semibold tracking-tight">from $3,000</p>
                 <p className="mt-1 text-sm text-black/55">plus sales tax where it applies</p>
               </div>
             </Reveal>
@@ -376,6 +376,7 @@ export default function Home() {
               <p className="mt-2 leading-relaxed text-black/55">You invite us to your app. We do not ask for your password. You can remove us at any time, and the plan stops when you do.</p>
               <h3 className="mt-12 text-2xl font-semibold tracking-tight">Not included</h3>
               <p className="mt-4 leading-relaxed text-black/55">Third-party fees, such as app store fees, domain names and paid data, are billed at our cost.</p>
+              <p className="mt-2 leading-relaxed text-black/55">AI model usage, such as charges from AI companies like OpenAI or Anthropic, is billed at our cost.</p>
             </div>
           </Reveal>
           <Reveal>

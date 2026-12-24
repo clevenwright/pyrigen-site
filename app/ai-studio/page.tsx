@@ -17,7 +17,7 @@ const offers = [
   {
     title: "Custom AI apps",
     body: "We design, build and support AI tools and apps for your business. You own what we build, and a care plan keeps it healthy after launch.",
-    note: "Builds start at $7,500.",
+    note: "Builds start at $3,000.",
     link: { href: "/#pricing", label: "See build and care plan prices" },
   },
   {
