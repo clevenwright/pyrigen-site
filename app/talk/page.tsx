@@ -4,6 +4,7 @@ import { BookingPanel, type Question } from "@/components/BookingPanel";
 import { VoiceReasonMark } from "@/components/VoiceReasonMark";
 import { NameCalled360Mark } from "@/components/NameCalled360Mark";
 import { PyrigenMark } from "@/components/PyrigenLogo";
+import EmberField from "@/components/EmberField";
 
 // Product logo, the same files the home page uses. A white tile keeps every mark readable on the dark page.
 function ProductLogo({ logo, name }: { logo: string; name: string }) {
@@ -108,7 +109,9 @@ export default function Talk() {
         </section>
       }
       hero={
-        <section id="top" className="relative">
+        <section id="top" className="relative overflow-hidden">
+          {/* The same rising embers as the AI Studio hero (Cleven, 24 Dec: "it looked beautiful"). */}
+          <EmberField className="pointer-events-none absolute inset-0 h-full w-full opacity-70" />
           <div className="pointer-events-none absolute -left-40 top-20 h-[28rem] w-[28rem] rounded-full bg-[#3b82f6]/20 blur-[120px]" aria-hidden="true" />
           <div className="pointer-events-none absolute right-0 top-40 h-[22rem] w-[22rem] rounded-full bg-[#8b5cf6]/15 blur-[120px]" aria-hidden="true" />
           <div className="relative mx-auto max-w-6xl px-6 pb-14 pt-40 md:pb-20 md:pt-48">
@@ -132,7 +135,7 @@ export default function Talk() {
                       document.getElementById("book")?.scrollIntoView({ behavior: "smooth", block: "start" });
                     }}
                     className={`rounded-2xl border p-6 text-left transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7aa2ff] ${
-                      on ? "border-[#7aa2ff] bg-[#3b82f6]/15" : "border-white/12 bg-white/[0.03] hover:border-white/35 hover:bg-white/[0.06]"
+                      on ? "border-[#7aa2ff] bg-[#3b82f6]/15" : "border-white/12 bg-[#0b0d14]/85 backdrop-blur-sm hover:border-white/35 hover:bg-[#11141d]/90"
                     }`}
                   >
                     <span className="block text-lg font-semibold leading-snug">{d.title}</span>
