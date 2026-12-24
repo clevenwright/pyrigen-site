@@ -65,7 +65,7 @@ export type Question = { key: string; label: string; options: string[] };
 
 // Shared booking card for /meet (founder meetings) and /talk (AI Studio first call).
 // Quick picks, when given, ride along in the notes so the booking API does not change.
-export function BookingPanel({ hero, questions = [], notesLabel = "What would you like to talk about? (optional)" }: { hero: React.ReactNode; questions?: Question[]; notesLabel?: string }) {
+export function BookingPanel({ hero, after, questions = [], notesLabel = "What would you like to talk about? (optional)" }: { hero: React.ReactNode; after?: React.ReactNode; questions?: Question[]; notesLabel?: string }) {
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [tz] = useState(zone);
   const opened = useRef(0);
@@ -177,7 +177,7 @@ export function BookingPanel({ hero, questions = [], notesLabel = "What would yo
     <main className="relative min-h-screen overflow-hidden bg-[#06070c] text-white">
       {hero}
 
-      <section className="relative mx-auto max-w-6xl px-6 pb-28">
+      <section className="relative mx-auto max-w-6xl px-6 pb-20">
         <div className={`${card} max-w-3xl`}>
           {stage === "loading" && (
             <div className="flex items-center gap-3 text-white/60">
@@ -306,8 +306,9 @@ export function BookingPanel({ hero, questions = [], notesLabel = "What would yo
             </div>
           )}
         </div>
-        <p className="mt-10 text-sm tracking-wide text-white/35">Pyrigen. People first. Always.</p>
       </section>
+      {after}
+      <p className="mx-auto max-w-6xl px-6 pb-20 text-sm tracking-wide text-white/35">Pyrigen. People first. Always.</p>
     </main>
   );
 }
