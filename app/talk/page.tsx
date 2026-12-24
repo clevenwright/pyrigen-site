@@ -1,40 +1,74 @@
 "use client";
+import { useState } from "react";
 import { BookingPanel, type Question } from "@/components/BookingPanel";
+import { VoiceReasonMark } from "@/components/VoiceReasonMark";
+import { NameCalled360Mark } from "@/components/NameCalled360Mark";
+import { PyrigenMark } from "@/components/PyrigenLogo";
 
-// AI Studio first call (24 Dec 2026). Shape from the market scan: a free, short call named for what
-// the buyer gets, bring one problem, honest answer, price set per client after the call.
+// Product logo, the same files the home page uses. A white tile keeps every mark readable on the dark page.
+function ProductLogo({ logo, name }: { logo: string; name: string }) {
+  const box = "flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-white p-2";
+  if (logo === "vr") return <span className={box}><VoiceReasonMark className="h-full w-auto" /></span>;
+  if (logo === "nc") return <span className={box}><NameCalled360Mark className="h-full w-auto" /></span>;
+  // eslint-disable-next-line @next/next/no-img-element
+  return <span className={box}><img src={logo} alt={`${name} logo`} className="h-full w-auto object-contain" /></span>;
+}
+
+// AI Studio first call (24 Dec 2026). The page meets people where they are emotionally:
+// worried about falling behind, curious, or holding an idea with no first step. Each "door" is the
+// visitor naming themselves, which carries into the booking form. The risk of saying yes is made
+// as small as it honestly is: free, 30 minutes, no deck, no contract, an honest no if AI is wrong for them.
+// No fake scarcity, timers or testimonials.
+const doors = [
+  {
+    key: "Worried about falling behind",
+    title: "I feel like I'm falling behind.",
+    body: "Everyone around you is trying AI. You're not sure where to start, and waiting feels risky. We'll find the one place it would help you most.",
+  },
+  {
+    key: "Curious what's possible",
+    title: "I'm curious what's possible.",
+    body: "You've seen the demos. You want to know what's real for a business like yours. We'll tell you plainly, including what AI can't do.",
+  },
+  {
+    key: "Has an idea, needs a first step",
+    title: "I have an idea and don't know where to start.",
+    body: "It's been in your head for months. We'll help you turn it into a first step you can actually take.",
+  },
+];
+
 const questions: Question[] = [
+  { key: "where", label: "Which sounds most like you?", options: [...doors.map((d) => d.key), "Something else"] },
   { key: "what", label: "What do you want help with?", options: ["A custom AI app or agent", "Automating a process", "AI training for a team", "Not sure yet"] },
   { key: "team", label: "How big is your team?", options: ["Just me", "2 to 10", "11 to 50", "51 or more"] },
   { key: "when", label: "When would you like to start?", options: ["This month", "In 1 to 3 months", "Just exploring"] },
 ];
 
-const promises = [
-  { title: "Bring one thing", body: "One process, one idea or one headache. We spend the 30 minutes on it." },
-  { title: "An honest answer", body: "We tell you whether AI is the right fit, and say so plainly if it is not." },
-  { title: "No pitch deck", body: "A real conversation. If there is a next step, the scope and price come to you in writing first." },
-];
+const nothingToLose = ["Free", "30 minutes", "No pitch deck", "No contract"];
 
 // Every Pyrigen product is public: a buyer can open it and use it, which client-work agencies cannot show.
 // Each card names the kind of build it proves. Wording follows the pyrigen.com home page; status matches it too.
 const built = [
-  { name: "VoiceReason.AI", href: "https://voicereason.ai", proves: "AI on a real phone call", line: "Lifelike AI that talks and pushes back on a live call, with a coach on the line.", live: true },
-  { name: "NameCalled360", href: "https://namecalled360.com", proves: "AI that checks the web and reports", line: "Checks where a business shows up on maps, listings and AI answers, then scores it.", live: true },
-  { name: "RevThunder", href: "https://revthunder.com", proves: "A partner and sales platform", line: "Finds companies that fit, tells each seller who to reach, and tracks every commission.", live: true },
-  { name: "LoudPorch", href: "https://loudporch.com", proves: "Live video in the browser", line: "A show studio for interviews and podcasts. Guests join from one link.", live: true },
-  { name: "SoulAnthem", href: "https://soulanthem.ai", proves: "A voice companion app", line: "A voice-driven companion for building real self-belief.", live: true },
-  { name: "TrendCast360", href: "https://trendcast360.com", proves: "AI content, made and checked", line: "On-brand content, planned and made for you.", live: false },
-  { name: "GOAT Presentations", href: "https://goatpresentations.com", proves: "AI-led training", line: "Training that teaches the whole room.", live: false },
-  { name: "ProveMastery", href: "https://provemastery.ai", proves: "Skills you can prove", line: "Don't just learn it. Prove you've mastered it.", live: false },
-  { name: "Bookawake", href: "https://bookawake.com", proves: "Talk with a book", line: "Read, listen and talk with a book, in the author's own words.", live: false },
-  { name: "ShoulderOwl", href: "https://shoulderowl.com", proves: "AI help during live calls", line: "The AI that rides on your shoulder.", live: false },
-  { name: "WatchMeSell", href: "https://watchmesell.com", proves: "A hiring marketplace", line: "Don't tell them you can sell. Show them.", live: false },
+  { name: "VoiceReason.AI", logo: "vr", href: "https://voicereason.ai", proves: "AI on a real phone call", line: "Lifelike AI that talks and pushes back on a live call, with a coach on the line.", live: true },
+  { name: "NameCalled360", logo: "nc", href: "https://namecalled360.com", proves: "AI that checks the web and reports", line: "Checks where a business shows up on maps, listings and AI answers, then scores it.", live: true },
+  { name: "RevThunder", logo: "/logos/revthunder.svg", href: "https://revthunder.com", proves: "A partner and sales platform", line: "Finds companies that fit, tells each seller who to reach, and tracks every commission.", live: true },
+  { name: "LoudPorch", logo: "/logos/loudporch.svg", href: "https://loudporch.com", proves: "Live video in the browser", line: "A show studio for interviews and podcasts. Guests join from one link.", live: true },
+  { name: "SoulAnthem", logo: "/soulanthem_sprout.png", href: "https://soulanthem.ai", proves: "A voice companion app", line: "A voice-driven companion for building real self-belief.", live: true },
+  { name: "TrendCast360", logo: "/logos/trendcast360.svg", href: "https://trendcast360.com", proves: "AI content, made and checked", line: "On-brand content, planned and made for you.", live: false },
+  { name: "GOAT Presentations", logo: "/logos/goat-presentations.svg", href: "https://goatpresentations.com", proves: "AI-led training", line: "Training that teaches the whole room.", live: false },
+  { name: "ProveMastery", logo: "/provemastery_seal.png", href: "https://provemastery.ai", proves: "Skills you can prove", line: "Don't just learn it. Prove you've mastered it.", live: false },
+  { name: "Bookawake", logo: "/logos/bookawake.svg", href: "https://bookawake.com", proves: "Talk with a book", line: "Read, listen and talk with a book, in the author's own words.", live: false },
+  { name: "ShoulderOwl", logo: "/logos/shoulderowl.svg", href: "https://shoulderowl.com", proves: "AI help during live calls", line: "The AI that rides on your shoulder.", live: false },
+  { name: "WatchMeSell", logo: "/logos/watchmesell.svg", href: "https://watchmesell.com", proves: "A hiring marketplace", line: "Don't tell them you can sell. Show them.", live: false },
 ];
 
 export default function Talk() {
+  const [answers, setAnswers] = useState<Record<string, string>>({});
   return (
     <BookingPanel
       questions={questions}
+      answers={answers}
+      onAnswers={setAnswers}
       notesLabel="Anything else we should know? (optional)"
       after={
         <section className="mx-auto max-w-6xl px-6 pb-20">
@@ -46,12 +80,20 @@ export default function Talk() {
             {built.map((b) => (
               <li key={b.name} className="bg-[#06070c]">
                 <a href={b.href} target="_blank" rel="noopener" className="group block h-full p-6 transition hover:bg-white/[0.04] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#7aa2ff]">
-                  <p className="text-sm text-[#8fb0ff]">{b.proves}</p>
-                  <p className="mt-2 text-lg font-semibold">
+                  <div className="flex items-center gap-4">
+                    <ProductLogo logo={b.logo} name={b.name} />
+                    <p className="text-sm text-[#8fb0ff]">{b.proves}</p>
+                  </div>
+                  <p className="mt-4 text-lg font-semibold">
                     {b.name} <span className="text-white/40 transition group-hover:text-white/80" aria-hidden="true">&#8599;</span>
                   </p>
                   <p className="mt-2 text-sm leading-relaxed text-white/55">{b.line}</p>
-                  <p className="mt-4 text-xs text-white/40">{b.live ? "Live now" : "Coming soon, preview open"}</p>
+                  <p className="mt-5 flex items-center gap-2 text-xs text-white/45">
+                    <PyrigenMark className="h-3.5 w-auto" />
+                    <span>A Pyrigen product</span>
+                    <span aria-hidden="true">/</span>
+                    <span>{b.live ? "Live now" : "Coming soon, preview open"}</span>
+                  </p>
                 </a>
               </li>
             ))}
@@ -71,22 +113,53 @@ export default function Talk() {
           <div className="pointer-events-none absolute right-0 top-40 h-[22rem] w-[22rem] rounded-full bg-[#8b5cf6]/15 blur-[120px]" aria-hidden="true" />
           <div className="relative mx-auto max-w-6xl px-6 pb-14 pt-40 md:pb-20 md:pt-48">
             <p className="text-lg font-medium text-white/60">Pyrigen AI Studio</p>
-            <h1 className="mt-6 max-w-3xl text-[clamp(2.6rem,6.5vw,5rem)] font-semibold leading-[1.02] tracking-tight">Let&apos;s talk about what you want to build.</h1>
+            <h1 className="mt-6 max-w-4xl text-[clamp(2.6rem,6.5vw,5rem)] font-semibold leading-[1.02] tracking-tight">
+              You don&apos;t need a plan. You need 30 minutes.
+            </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/65">
-              A free 30-minute first call with Cleven Wright, Founder of Pyrigen, on Teams. Pick a time below.
+              AI can build almost anything now. That&apos;s exciting, and it&apos;s a lot. Which one sounds like you?
             </p>
-            <ul className="mt-12 grid max-w-4xl gap-8 sm:grid-cols-3">
-              {promises.map((p) => (
-                <li key={p.title} className="border-t border-white/15 pt-4">
-                  <p className="font-semibold">{p.title}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-white/60">{p.body}</p>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-10 max-w-xl text-sm text-white/55">
-              Want a rough price range first?{" "}
-              <a href="/plan" className="text-[#8fb0ff] underline-offset-4 hover:underline">Plan your project</a> in a few minutes, then bring it to the call.
-            </p>
+            <div className="mt-10 grid max-w-5xl gap-4 md:grid-cols-3">
+              {doors.map((d) => {
+                const on = answers.where === d.key;
+                return (
+                  <button
+                    key={d.key}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => {
+                      setAnswers({ ...answers, where: d.key });
+                      document.getElementById("book")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                    }}
+                    className={`rounded-2xl border p-6 text-left transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7aa2ff] ${
+                      on ? "border-[#7aa2ff] bg-[#3b82f6]/15" : "border-white/12 bg-white/[0.03] hover:border-white/35 hover:bg-white/[0.06]"
+                    }`}
+                  >
+                    <span className="block text-lg font-semibold leading-snug">{d.title}</span>
+                    <span className="mt-3 block text-sm leading-relaxed text-white/60">{d.body}</span>
+                    <span className="mt-5 block text-sm text-[#8fb0ff]">Pick a time</span>
+                  </button>
+                );
+              })}
+            </div>
+            <div className="mt-14 max-w-3xl border-t border-white/15 pt-8">
+              <h2 className="text-2xl font-semibold tracking-tight">What do you have to lose?</h2>
+              <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-white/80">
+                {nothingToLose.map((x) => (
+                  <li key={x} className="flex items-center gap-2">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#7aa2ff]" aria-hidden="true" />
+                    {x}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4 leading-relaxed text-white/60">
+                A real conversation with Cleven Wright, Founder of Pyrigen, on Teams. If AI isn&apos;t the right answer for you, we&apos;ll say so. Worst case, you leave knowing more than when you came. If there is a next step, the scope and price come to you in writing first.
+              </p>
+              <p className="mt-6 text-sm text-white/55">
+                Want a rough price range first?{" "}
+                <a href="/plan" className="text-[#8fb0ff] underline-offset-4 hover:underline">Plan your project</a> in a few minutes, then bring it to the call.
+              </p>
+            </div>
           </div>
         </section>
       }

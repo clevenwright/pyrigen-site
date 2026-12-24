@@ -65,8 +65,25 @@ export type Question = { key: string; label: string; options: string[] };
 
 // Shared booking card for /meet (founder meetings) and /talk (AI Studio first call).
 // Quick picks, when given, ride along in the notes so the booking API does not change.
-export function BookingPanel({ hero, after, questions = [], notesLabel = "What would you like to talk about? (optional)" }: { hero: React.ReactNode; after?: React.ReactNode; questions?: Question[]; notesLabel?: string }) {
-  const [answers, setAnswers] = useState<Record<string, string>>({});
+export function BookingPanel({
+  hero,
+  after,
+  questions = [],
+  notesLabel = "What would you like to talk about? (optional)",
+  answers: shared,
+  onAnswers,
+}: {
+  hero: React.ReactNode;
+  after?: React.ReactNode;
+  questions?: Question[];
+  notesLabel?: string;
+  answers?: Record<string, string>;
+  onAnswers?: (a: Record<string, string>) => void;
+}) {
+  // The page may hold the answers (so a choice made higher up the page carries into the form).
+  const [own, setOwn] = useState<Record<string, string>>({});
+  const answers = shared ?? own;
+  const setAnswers = onAnswers ?? setOwn;
   const [tz] = useState(zone);
   const opened = useRef(0);
   const [stage, setStage] = useState<Stage>("loading");
@@ -177,7 +194,7 @@ export function BookingPanel({ hero, after, questions = [], notesLabel = "What w
     <main className="relative min-h-screen overflow-hidden bg-[#06070c] text-white">
       {hero}
 
-      <section className="relative mx-auto max-w-6xl px-6 pb-20">
+      <section id="book" className="relative mx-auto max-w-6xl scroll-mt-24 px-6 pb-20">
         <div className={`${card} max-w-3xl`}>
           {stage === "loading" && (
             <div className="flex items-center gap-3 text-white/60">
