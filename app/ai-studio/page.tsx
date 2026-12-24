@@ -61,7 +61,7 @@ export default function AIStudio() {
               Most training still runs on slides, and most AI is used to make the same slides faster. Pyrigen AI Studio builds what comes next: AI apps, AI-led training, and guidance for founders, from the team that builds and runs its own AI products.
             </p>
             <div className="mt-12 flex flex-wrap gap-4">
-              <a href="/meet" className="inline-block rounded-full bg-white px-7 py-3.5 font-medium text-black transition-colors hover:bg-white/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+              <a href="/talk" className="inline-block rounded-full bg-white px-7 py-3.5 font-medium text-black transition-colors hover:bg-white/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
                 Book a free first call
               </a>
               <a href="/plan" className="inline-block rounded-full border border-white/30 px-7 py-3.5 font-medium text-white transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
@@ -161,7 +161,7 @@ export default function AIStudio() {
           <Reveal>
             <h2 className="text-[clamp(2.5rem,7vw,6rem)] font-semibold leading-[0.95] tracking-[-0.035em]">Start with a free call</h2>
             <div className="mt-12 flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
-              <a href="/meet" className="inline-block self-start rounded-full bg-white px-7 py-3.5 font-medium text-black transition-colors hover:bg-white/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+              <a href="/talk" className="inline-block self-start rounded-full bg-white px-7 py-3.5 font-medium text-black transition-colors hover:bg-white/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
                 Book a free first call
               </a>
               <p className="text-lg text-white/70">
