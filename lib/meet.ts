@@ -28,6 +28,10 @@ export function settings() {
     secret: (env.MS_CLIENT_SECRET || "").trim(),
     // The one booking calendar this page may use, by its id (Security, 8 Dec).
     businessId: (env.MEET_BUSINESS_ID || "").trim(),
+    // 25 Dec 2026: the /talk first call books on its own calendar, "Pyrigen Inc", so the
+    // Microsoft confirmation email shows Pyrigen and "The Pyrigen team", not Cleven's own
+    // founder page (Cleven, 25 Dec 05:09 CT). Empty means /talk uses the main calendar.
+    talkBusinessId: (env.MEET_TALK_BUSINESS_ID || "").trim(),
     staffEmail: (env.MEET_STAFF_EMAIL || "cwright@pyrigen.com").trim().toLowerCase(),
     dailyCap: Math.max(1, Number(env.MEET_DAILY_CAP) || 8),
     turnstileSecret: (env.TURNSTILE_SECRET_KEY || "").trim(),
@@ -97,12 +101,20 @@ function minutes(iso: string | undefined, fallback: number) {
 }
 
 type Setup = { businessId: string; serviceId: string; staffId: string; durationMin: number; preMin: number; postMin: number };
-let setupCache: { at: number; value: Setup | null } = { at: 0, value: null };
+const setupCache: Record<string, { at: number; value: Setup }> = {};
 
-async function setup(): Promise<Setup> {
-  if (setupCache.value && Date.now() - setupCache.at < 10 * 60_000) return setupCache.value;
+// The /talk first call (the only caller that passes a length) uses the team calendar
+// when MEET_TALK_BUSINESS_ID is set; /meet always uses the main one.
+function businessFor(callMinutes?: number) {
   const s = settings();
-  const businessId = s.businessId;
+  return callMinutes && s.talkBusinessId ? s.talkBusinessId : s.businessId;
+}
+
+async function setup(callMinutes?: number): Promise<Setup> {
+  const businessId = businessFor(callMinutes);
+  const hit = setupCache[businessId];
+  if (hit && Date.now() - hit.at < 10 * 60_000) return hit.value;
+  const s = settings();
   const base = `/solutions/bookingBusinesses/${encodeURIComponent(businessId)}`;
   const [services, staff] = await Promise.all([graph(`${base}/services`), graph(`${base}/staffMembers`)]);
   if (!services.ok || !staff.ok) throw new Error("could not read the booking calendar setup");
@@ -119,7 +131,7 @@ async function setup(): Promise<Setup> {
     preMin: minutes(service.preBuffer, 0),
     postMin: minutes(service.postBuffer, 0),
   };
-  setupCache = { at: Date.now(), value };
+  setupCache[businessId] = { at: Date.now(), value };
   return value;
 }
 
@@ -197,7 +209,7 @@ export async function openSlots(fresh = false, minutes?: number): Promise<Slot[]
 }
 
 async function computeSlots(minutes?: number): Promise<Slot[]> {
-  const cfg = await setup();
+  const cfg = await setup(minutes);
   const now = Date.now();
   const from = now;
   const to = now + WINDOW_DAYS * 86_400_000;
@@ -262,7 +274,7 @@ function chicagoDay(ms: number) {
 }
 
 export async function book(input: { startMs: number; name: string; email: string; notes: string; timeZone: string; minutes?: number }) {
-  const cfg = await setup();
+  const cfg = await setup(input.minutes);
   const length = input.minutes || cfg.durationMin;
   const base = `/solutions/bookingBusinesses/${encodeURIComponent(cfg.businessId)}`;
 
