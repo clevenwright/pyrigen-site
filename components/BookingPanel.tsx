@@ -72,6 +72,8 @@ export function BookingPanel({
   notesLabel = "What would you like to talk about? (optional)",
   answers: shared,
   onAnswers,
+  host = { name: "Cleven", possessive: "Cleven's" },
+  minutes,
 }: {
   hero: React.ReactNode;
   after?: React.ReactNode;
@@ -79,7 +81,12 @@ export function BookingPanel({
   notesLabel?: string;
   answers?: Record<string, string>;
   onAnswers?: (a: Record<string, string>) => void;
+  // Who the visitor meets, in the card's words (24 Dec: /talk is "the Pyrigen team").
+  host?: { name: string; possessive: string };
+  // Call length for /talk (15); /meet leaves it out and keeps the calendar's length.
+  minutes?: number;
 }) {
+  const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
   // The page may hold the answers (so a choice made higher up the page carries into the form).
   const [own, setOwn] = useState<Record<string, string>>({});
   const answers = shared ?? own;
@@ -111,7 +118,7 @@ export function BookingPanel({
       setMsg("");
     }
     try {
-      const res = await fetch("/api/meet/times", { cache: "no-store" });
+      const res = await fetch(minutes ? `/api/meet/times?length=${minutes}` : "/api/meet/times", { cache: "no-store" });
       const data = await res.json();
       if (!data.ok) throw new Error(data.reason || "calendar");
       setSlots(data.slots || []);
@@ -120,8 +127,8 @@ export function BookingPanel({
     } catch (e) {
       setMsg(
         e instanceof Error && e.message === "not_ready"
-          ? "Cleven's calendar is being connected right now. Please try again in a little while."
-          : "We could not reach Cleven's calendar just now. Please try again.",
+          ? `${cap(host.possessive)} calendar is being connected right now. Please try again in a little while.`
+          : `We could not reach ${host.possessive} calendar just now. Please try again.`,
       );
       setStage("error");
     }
@@ -153,7 +160,7 @@ export function BookingPanel({
       const res = await fetch("/api/meet/book", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ ...form, notes: [...questions.filter((q) => answers[q.key]).map((q) => `${q.label} ${answers[q.key]}`), form.notes].filter(Boolean).join("\n"), start: pick, timezone: tz, elapsed_ms: Date.now() - opened.current, turnstile: human }),
+        body: JSON.stringify({ ...form, notes: [...questions.filter((q) => answers[q.key]).map((q) => `${q.label} ${answers[q.key]}`), form.notes].filter(Boolean).join("\n"), start: pick, length: minutes, timezone: tz, elapsed_ms: Date.now() - opened.current, turnstile: human }),
       });
       const data = await res.json();
       if (data.ok) return setStage("done");
@@ -161,10 +168,10 @@ export function BookingPanel({
         name: "Please add your name.",
         email: "Please check your email address.",
         taken: "Someone just took that time. Please pick another one.",
-        already: "You already have a meeting with Cleven coming up. Your confirmation email has the Teams link.",
+        already: `You already have a meeting with ${host.name.replace(/^The /, "the ")} coming up. Your confirmation email has the Teams link.`,
         slow_down: "That was a lot of tries in a short time. Please wait a few minutes, then try again.",
         human: "The quick security check did not go through. It has reset above, so please try booking again.",
-        full_today: "Cleven's meetings for today are all booked. Please come back tomorrow to pick a time, since new times open every day.",
+        full_today: `${cap(host.possessive)} meetings for today are all booked. Please come back tomorrow to pick a time, since new times open every day.`,
       };
       setMsg(reasons[data.reason] || "The calendar did not take that time. Please try again.");
       // Each check token works once, so get a fresh one for the next try.
@@ -199,7 +206,7 @@ export function BookingPanel({
           {stage === "loading" && (
             <div className="flex items-center gap-3 text-white/60">
               <span className="h-2 w-2 animate-pulse rounded-full bg-[#7aa2ff]" />
-              Finding Cleven&apos;s open times...
+              Finding {host.possessive} open times...
             </div>
           )}
 
@@ -315,10 +322,10 @@ export function BookingPanel({
           {stage === "done" && (
             <div>
               <p className="text-xs uppercase tracking-[0.25em] text-[#8fb0ff]">Booked</p>
-              <h2 className="mt-2 text-3xl font-semibold">You&apos;re on Cleven&apos;s calendar.</h2>
+              <h2 className="mt-2 text-3xl font-semibold">You&apos;re on {host.possessive} calendar.</h2>
               <p className="mt-3 text-lg text-white/80">{fullLabel(pick)}</p>
               <p className="mt-4 leading-relaxed text-white/55">
-                A confirmation email with the Teams link is on its way to {form.email}. Cleven looks forward to talking with you.
+                A confirmation email with the Teams link is on its way to {form.email}. {host.name} looks forward to talking with you.
               </p>
             </div>
           )}

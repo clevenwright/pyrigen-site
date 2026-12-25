@@ -18,7 +18,10 @@ function ProductLogo({ logo, name }: { logo: string; name: string }) {
 // AI Studio first call (24 Dec 2026). The page meets people where they are emotionally:
 // worried about falling behind, curious, or holding an idea with no first step. Each "door" is the
 // visitor naming themselves, which carries into the booking form. The risk of saying yes is made
-// as small as it honestly is: free, 30 minutes, no deck, no contract, an honest no if AI is wrong for them.
+// as small as it honestly is: free, 15 minutes, no deck, no contract, an honest no if AI is wrong for them.
+// 24 Dec 18:36 to 18:37 CT (Cleven): the call is with "the team at Pyrigen", not him by name, so it reads as
+// an established company; 15 minutes, not 30; and it is for anyone wherever they are on the journey,
+// 18:38: trying it themselves, wanting something built, or no idea what they can do; catch them where they are.
 // No fake scarcity, timers or testimonials.
 const doors = [
   {
@@ -36,6 +39,11 @@ const doors = [
     title: "I have an idea and don't know where to start.",
     body: "It's been in your head for months. We'll help you turn it into a first step you can actually take.",
   },
+  {
+    key: "Trying to build it myself",
+    title: "I'm trying to build it myself.",
+    body: "You've started with AI tools and hit a wall. We'll help you see the next step, or build it with you.",
+  },
 ];
 
 const questions: Question[] = [
@@ -45,7 +53,7 @@ const questions: Question[] = [
   { key: "when", label: "When would you like to start?", options: ["This month", "In 1 to 3 months", "Just exploring"] },
 ];
 
-const nothingToLose = ["Free", "30 minutes", "No pitch deck", "No contract"];
+const nothingToLose = ["Free", "15 minutes", "No pitch deck", "No contract"];
 
 // Every Pyrigen product is public: a buyer can open it and use it, which client-work agencies cannot show.
 // Each card names the kind of build it proves. Wording follows the pyrigen.com home page; status matches it too.
@@ -70,6 +78,8 @@ export default function Talk() {
       questions={questions}
       answers={answers}
       onAnswers={setAnswers}
+      host={{ name: "The Pyrigen team", possessive: "the Pyrigen team's" }}
+      minutes={15}
       notesLabel="Anything else we should know? (optional)"
       after={
         <section className="mx-auto max-w-6xl px-6 pb-20">
@@ -117,12 +127,12 @@ export default function Talk() {
           <div className="relative mx-auto max-w-6xl px-6 pb-14 pt-40 md:pb-20 md:pt-48">
             <p className="text-lg font-medium text-white/60">Pyrigen AI Studio</p>
             <h1 className="mt-6 max-w-4xl text-[clamp(2.6rem,6.5vw,5rem)] font-semibold leading-[1.02] tracking-tight">
-              You don&apos;t need a plan. You need 30 minutes.
+              You don&apos;t need a plan. You need 15 minutes.
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/65">
-              AI can build almost anything now. That&apos;s exciting, and it&apos;s a lot. Which one sounds like you?
+              A quick 15-minute conversation to move your ideas and dreams forward. Wherever you are on the journey, start here. Which one sounds like you?
             </p>
-            <div className="mt-10 grid max-w-5xl gap-4 md:grid-cols-3">
+            <div className="mt-10 grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {doors.map((d) => {
                 const on = answers.where === d.key;
                 return (
@@ -134,7 +144,7 @@ export default function Talk() {
                       setAnswers({ ...answers, where: d.key });
                       document.getElementById("book")?.scrollIntoView({ behavior: "smooth", block: "start" });
                     }}
-                    className={`rounded-2xl border p-6 text-left transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7aa2ff] ${
+                    className={`flex flex-col justify-start rounded-2xl border p-6 text-left transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7aa2ff] ${
                       on ? "border-[#7aa2ff] bg-[#3b82f6]/15" : "border-white/12 bg-[#0b0d14]/85 backdrop-blur-sm hover:border-white/35 hover:bg-[#11141d]/90"
                     }`}
                   >
@@ -156,7 +166,7 @@ export default function Talk() {
                 ))}
               </ul>
               <p className="mt-4 leading-relaxed text-white/60">
-                A real conversation with Cleven Wright, Founder of Pyrigen, on Teams. If AI isn&apos;t the right answer for you, we&apos;ll say so. Worst case, you leave knowing more than when you came. If there is a next step, the scope and price come to you in writing first.
+                A real conversation with the team at Pyrigen, on Teams. In 15 minutes we&apos;ll tell you if we can help, and if we can&apos;t, we&apos;ll say so. Worst case, you leave knowing more than when you came. If there is a next step, the scope and price come to you in writing first.
               </p>
               <p className="mt-6 text-sm text-white/55">
                 Want a rough price range first?{" "}
