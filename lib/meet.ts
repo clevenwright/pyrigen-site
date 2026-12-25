@@ -30,8 +30,8 @@ export function settings() {
     businessId: (env.MEET_BUSINESS_ID || "").trim(),
     // 25 Dec 2026: the /talk first call books on its own calendar, "Pyrigen Inc", so the
     // Microsoft confirmation email shows Pyrigen and "The Pyrigen team", not Cleven's own
-    // founder page (Cleven, 25 Dec 05:09 CT). Empty means /talk uses the main calendar.
-    talkBusinessId: (env.MEET_TALK_BUSINESS_ID || "").trim(),
+    // founder page (Cleven, 25 Dec 05:09 CT). An env value overrides the default.
+    talkBusinessId: (env.MEET_TALK_BUSINESS_ID || "PyrigenInc@pyrigen.com").trim(),
     staffEmail: (env.MEET_STAFF_EMAIL || "cwright@pyrigen.com").trim().toLowerCase(),
     dailyCap: Math.max(1, Number(env.MEET_DAILY_CAP) || 8),
     turnstileSecret: (env.TURNSTILE_SECRET_KEY || "").trim(),
