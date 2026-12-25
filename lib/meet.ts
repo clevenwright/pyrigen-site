@@ -110,8 +110,21 @@ function businessFor(callMinutes?: number) {
   return callMinutes && s.talkBusinessId ? s.talkBusinessId : s.businessId;
 }
 
+// If the team calendar cannot be read (not shared with this app yet, renamed), /talk
+// keeps working on the main calendar instead of showing no times.
 async function setup(callMinutes?: number): Promise<Setup> {
   const businessId = businessFor(callMinutes);
+  const main = settings().businessId;
+  if (businessId === main) return setupFor(main);
+  try {
+    return await setupFor(businessId);
+  } catch (e) {
+    console.error("meet/setup team calendar", e instanceof Error ? e.message : "error");
+    return setupFor(main);
+  }
+}
+
+async function setupFor(businessId: string): Promise<Setup> {
   const hit = setupCache[businessId];
   if (hit && Date.now() - hit.at < 10 * 60_000) return hit.value;
   const s = settings();
