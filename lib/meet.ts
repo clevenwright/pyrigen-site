@@ -176,23 +176,33 @@ async function busyBlocks(from: number, to: number) {
 
 export type Slot = { start: string };
 
-let slotCache: { at: number; slots: Slot[] } = { at: 0, slots: [] };
+// 24 Dec 2026 (Cleven: "Can it be 15 minutes?"): the AI Studio first call on /talk is
+// 15 minutes. Founder meetings on /meet keep the Bookings service length. Only these
+// lengths are accepted; anything else falls back to the service length.
+export const FIRST_CALL_MINUTES = 15;
+export function callLength(value: unknown): number | undefined {
+  return Number(value) === FIRST_CALL_MINUTES ? FIRST_CALL_MINUTES : undefined;
+}
+
+let slotCache: Record<string, { at: number; slots: Slot[] }> = {};
 
 // Open times are reused for about a minute so heavy traffic does not hammer Microsoft (Security, 8 Dec).
-export async function openSlots(fresh = false): Promise<Slot[]> {
-  if (!fresh && slotCache.at && Date.now() - slotCache.at < 60_000) return slotCache.slots;
-  const slots = await computeSlots();
-  slotCache = { at: Date.now(), slots };
+export async function openSlots(fresh = false, minutes?: number): Promise<Slot[]> {
+  const key = String(minutes || "service");
+  const hit = slotCache[key];
+  if (!fresh && hit && Date.now() - hit.at < 60_000) return hit.slots;
+  const slots = await computeSlots(minutes);
+  slotCache[key] = { at: Date.now(), slots };
   return slots;
 }
 
-async function computeSlots(): Promise<Slot[]> {
+async function computeSlots(minutes?: number): Promise<Slot[]> {
   const cfg = await setup();
   const now = Date.now();
   const from = now;
   const to = now + WINDOW_DAYS * 86_400_000;
   const [blocks, busy] = await Promise.all([openBlocks(cfg, from, to), busyBlocks(from, to)]);
-  const dur = cfg.durationMin * 60_000;
+  const dur = (minutes || cfg.durationMin) * 60_000;
   const pre = cfg.preMin * 60_000;
   const post = cfg.postMin * 60_000;
   const step = 30 * 60_000;
@@ -251,8 +261,9 @@ function chicagoDay(ms: number) {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago" }).format(new Date(ms));
 }
 
-export async function book(input: { startMs: number; name: string; email: string; notes: string; timeZone: string }) {
+export async function book(input: { startMs: number; name: string; email: string; notes: string; timeZone: string; minutes?: number }) {
   const cfg = await setup();
+  const length = input.minutes || cfg.durationMin;
   const base = `/solutions/bookingBusinesses/${encodeURIComponent(cfg.businessId)}`;
 
   // One upcoming meeting per email address, so one person cannot fill the calendar.
@@ -280,7 +291,7 @@ export async function book(input: { startMs: number; name: string; email: string
   if (madeToday >= settings().dailyCap) return { ok: false as const, reason: "full_today" as const };
 
   // The time must still be open on every calendar right now.
-  const open = await openSlots(true);
+  const open = await openSlots(true, input.minutes);
   if (!open.some((s) => Date.parse(s.start) === input.startMs)) return { ok: false as const, reason: "taken" as const };
 
   const windows = WINDOWS[input.timeZone];
@@ -289,13 +300,13 @@ export async function book(input: { startMs: number; name: string; email: string
     body: {
       "@odata.type": "#microsoft.graph.bookingAppointment",
       isLocationOnline: true,
-      additionalInformation: PAGE_TAG,
+      additionalInformation: input.minutes ? `${PAGE_TAG} (/talk, ${input.minutes}-minute first call)` : PAGE_TAG,
       optOutOfCustomerEmail: false,
       smsNotificationsEnabled: false,
       serviceId: cfg.serviceId,
       staffMemberIds: [cfg.staffId],
       startDateTime: { dateTime: utcNaive(input.startMs), timeZone: "UTC" },
-      endDateTime: { dateTime: utcNaive(input.startMs + cfg.durationMin * 60_000), timeZone: "UTC" },
+      endDateTime: { dateTime: utcNaive(input.startMs + length * 60_000), timeZone: "UTC" },
       ...(windows ? { customerTimeZone: windows } : {}),
       customers: [
         {
@@ -309,8 +320,8 @@ export async function book(input: { startMs: number; name: string; email: string
     },
   });
   if (res.ok) {
-    slotCache = { at: 0, slots: [] };
-    return { ok: true as const, durationMin: cfg.durationMin };
+    slotCache = {};
+    return { ok: true as const, durationMin: length };
   }
   if (res.status === 409) return { ok: false as const, reason: "taken" as const };
   throw new Error(`the booking calendar would not take this time (${res.status})`);
