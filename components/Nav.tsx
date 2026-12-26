@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { PyrigenMark } from "./PyrigenLogo";
 
 const links: { id: string; label: string; href?: string }[] = [
@@ -15,6 +16,7 @@ const links: { id: string; label: string; href?: string }[] = [
 ];
 
 export default function Nav() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("");
 
@@ -47,6 +49,9 @@ export default function Nav() {
       obs.disconnect();
     };
   }, []);
+
+  // The public video pages are one job each: watch, then answer. They show only our mark.
+  if (/^\/(feedback|watch)\//.test(pathname)) return null;
 
   return (
     <header className={`fixed left-0 top-0 z-50 w-full transition-colors duration-500 ${scrolled ? "border-b border-black/5 bg-white/70 backdrop-blur-xl" : "bg-transparent"}`}>
