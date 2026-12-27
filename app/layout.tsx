@@ -17,9 +17,6 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Pyrigen",
   description: "Pyrigen builds agentic AI products that help people perform when it counts, and custom agentic AI solutions for companies.",
-  verification: {
-    google: "abc123XYZ_realcodehere",
-  },
 };
 
 export default function RootLayout({
