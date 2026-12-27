@@ -331,7 +331,7 @@ export default function Home() {
             <div className="mx-auto mt-16 max-w-2xl text-left">
               <h3 className="text-2xl font-semibold tracking-tight">How pricing works</h3>
               <p className="mt-4 leading-relaxed text-black/55">Every build starts with a written quote that states the scope, the price and the timeline.</p>
-              <p className="mt-2 leading-relaxed text-black/55">First you pay for a Blueprint, the plan for your build. You keep it whether or not you build with us. If you sign the build within 30 days after we deliver the Blueprint, the full Blueprint fee comes off the build price. Then you pay a 30% deposit on what is left, and a payment as we deliver each stage. Your quote shows every amount. Bank transfer is preferred.</p>
+              <p className="mt-2 leading-relaxed text-black/55">To start your build, you pay a 30% deposit, then a payment as we deliver each stage. Some quotes start with a Blueprint, the plan for your build, which you pay for first and keep whether or not you build with us. If you sign the build within 30 days after we deliver the Blueprint, the full Blueprint fee comes off the build price before the deposit is figured. Your quote shows every amount. Bank transfer is preferred.</p>
               <p className="mt-2 leading-relaxed text-black/55">Work outside the quote is $150 an hour, plus sales tax where it applies, and we agree on it in writing before we do it.</p>
             </div>
           </Reveal>
