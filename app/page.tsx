@@ -332,7 +332,7 @@ export default function Home() {
               <h3 className="text-2xl font-semibold tracking-tight">How pricing works</h3>
               <p className="mt-4 leading-relaxed text-black/55">Every build starts with a written quote that states the scope, the price and the timeline.</p>
               <p className="mt-2 leading-relaxed text-black/55">Many builds start with a Blueprint, the plan for your build. You pay for it first, and you keep it whether or not you build with us. If you sign the build within 30 days after we deliver the Blueprint, the full Blueprint fee comes off the build price. When you sign the build, you pay a 30% deposit on what is left, and a payment as we deliver each stage. Your quote shows every amount. Bank transfer is preferred.</p>
-              <p className="mt-2 leading-relaxed text-black/55">Work outside the quote is $150 an hour, plus sales tax where it applies, and we agree on it in writing before we do it.</p>
+              <p className="mt-2 leading-relaxed text-black/55">Small changes that add up to no more than 10% of the build price are free. Anything bigger gets its own fixed price, plus sales tax where it applies, and we start it only after you approve it in writing.</p>
             </div>
           </Reveal>
           <Reveal>
