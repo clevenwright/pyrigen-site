@@ -8,7 +8,7 @@ export default function Privacy() {
   return (
     <main className="mx-auto max-w-3xl px-6 pt-32 pb-24">
       <h1 className="text-4xl font-semibold tracking-tight">Privacy Policy</h1>
-      <p className="mt-3 text-sm text-black/40">Last Updated: December 13, 2026</p>
+      <p className="mt-3 text-sm text-black/40">Last Updated: December 29, 2026</p>
 
       <div className="mt-8 rounded-2xl bg-[var(--bg-muted)] p-6 text-black/70">
         <p>
