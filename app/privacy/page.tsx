@@ -8,7 +8,7 @@ export default function Privacy() {
   return (
     <main className="mx-auto max-w-3xl px-6 pt-32 pb-24">
       <h1 className="text-4xl font-semibold tracking-tight">Privacy Policy</h1>
-      <p className="mt-3 text-sm text-black/40">Last Updated: December 13, 2026</p>
+      <p className="mt-3 text-sm text-black/40">Last Updated: December 30, 2026</p>
 
       <div className="mt-8 rounded-2xl bg-[var(--bg-muted)] p-6 text-black/70">
         <p>
@@ -26,9 +26,10 @@ export default function Privacy() {
       </p>
 
       <h2 className="mt-12 text-xl font-semibold tracking-tight">Information We Collect</h2>
-      <p className="mt-4 text-black/60">Our website is informational. You do not need to create an account or submit a form to use it, we do not use analytics or advertising trackers, and we do not use cross-site tracking. We collect only the following:</p>
+      <p className="mt-4 text-black/60">Our website is informational. You do not need to create an account or submit a form to use it, we do not use advertising trackers or cross-site tracking, and the only analytics we use on this site is a simple count of link opens, described below. We collect only the following:</p>
       <ul className="mt-4 space-y-3 text-black/60">
         <li><span className="font-medium text-black/80">Technical information.</span> When you visit the site, our hosting provider automatically processes standard technical data such as your IP address, browser type, and request logs, so the site can be served reliably and kept secure.</li>
+        <li><span className="font-medium text-black/80">Link counts.</span> Some links in our social media posts start with pyrigen.com/go. When one is opened, we add one to a count for that post and send you to the page. The count does not include anything about who opened it.</li>
         <li><span className="font-medium text-black/80">Information you send us.</span> If you email one of the addresses listed on this site, we receive your email address and whatever you choose to include in your message.</li>
         <li><span className="font-medium text-black/80">Appointment and messaging information.</span> If you schedule an appointment with us, including through our AI phone assistant, and choose to receive text messages, we collect your mobile number and your consent, as described under &quot;SMS and text messaging&quot; below.</li>
       </ul>
