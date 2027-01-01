@@ -316,6 +316,13 @@ export function BookingPanel({
               <button disabled={stage === "sending" || !human} className={`mt-8 ${glowBtn}`}>
                 {stage === "sending" ? "Booking..." : "Book this time"}
               </button>
+              <p className="mt-4 text-sm text-white/60">
+                We use what you enter here to set up your call. See our{" "}
+                <a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-[#8fb0ff] underline">
+                  Privacy Policy
+                </a>
+                .
+              </p>
             </form>
           )}
 
